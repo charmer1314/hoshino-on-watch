@@ -1,0 +1,19 @@
+{
+  "id": "hoshino-on-watch",
+  "name": "星野 · 值班中",
+  "nameEn": "Hoshino · On Watch",
+  "author": "local",
+  "tagline": "全窗口星野壁纸 · 可拖动 Live2D 桌宠 · 本地情绪对话 · 二次元 / 墨与沙",
+  "taglineEn": "Full-window Hoshino wallpapers · draggable Live2D pet · local emotional dialogue · On Watch / Ink & Sand",
+  "description": "星野主题双模式皮肤：开启二次元模式时全窗口轮播星野壁纸，发消息栏与新会话页带 Q 版星野装饰，会话里还有一只可拖动、可点击互动、能用本地台词库聊天的 Live2D 星野桌宠（不调用模型、不联网）；关闭后进入成熟克制的「墨与沙」外观，全部角色图片、Q 版装饰与桌宠都会隐藏。皮肤切换在「设置 → 皮肤管理」，模式与轮播选项在「设置 → 通用 → 星野 · 值班中」。",
+  "tags": ["hoshino", "blue-archive", "wallpaper", "anime", "dual-mode", "live2d", "desktop-pet"],
+  "accent": "#c24769",
+  "bodyAttr": "data-hoshino-watch",
+  "dshCompatibility": "0.2.2rc5",
+  "package": "@local/dsh-client-ui-skin-hoshino-on-watch",
+  "wiring": {
+    "id": "hoshino-on-watch",
+    "bundleWired": false
+  },
+  "order": 50
+}

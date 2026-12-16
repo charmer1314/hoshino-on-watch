@@ -1,0 +1,634 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>星野 · 值班中 — 主题皮肤预览</title>
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="__ICON_DATA_URI__">
+<!--
+  Standalone visual preview for the Hoshino · On Watch DeepSeek Harness skin.
+  This file is a designed preview, not a screenshot of the running Harness.
+  Build: python scripts/build-preview.py
+  Wallpaper artwork: user-supplied 星野美图 pack; see NOTICE.md in the bundle.
+-->
+<style>
+/* Preview-only foundations. Palette tokens come from the real skin.css below. */
+:root {
+  --dsw-radius-xs: 4px;
+  --dsw-radius-sm: 8px;
+  --dsw-radius-md: 12px;
+  --dsw-radius-lg: 16px;
+  --dsw-radius-xl: 20px;
+  --dsw-focus-ring-width: 2px;
+  --ds-transition-duration: .2s;
+  --ds-transition-duration-slow: .3s;
+  --ds-ease-in-out: cubic-bezier(.4, 0, .2, 1);
+  --pv-font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --pv-font-mono: "SF Mono", "JetBrains Mono", "Fira Code", Consolas, "Liberation Mono", Menlo, Courier, "PingFang SC", "Microsoft YaHei";
+  --pv-sidebar-width: 264px;
+  --pv-panel-width: 360px;
+}
+@media (max-width: 1380px) {
+  :root { --pv-sidebar-width: 246px; --pv-panel-width: 344px; }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; height: 100%; }
+body {
+  color-scheme: light;
+  overflow: hidden;
+  font-family: var(--pv-font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--dsw-alias-label-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  --pv-shadow-panel: 0 28px 76px rgba(72, 42, 48, .18), 0 2px 8px rgba(72, 42, 48, .06);
+  --pv-shadow-composer: 0 14px 38px rgba(72, 42, 48, .10), 0 1px 3px rgba(72, 42, 48, .06);
+  --pv-shadow-bubble: 0 1px 2px rgba(72, 42, 48, .06);
+}
+body[data-ds-dark-theme] {
+  color-scheme: dark;
+  --pv-shadow-panel: 0 30px 80px rgba(0, 0, 0, .42), 0 2px 8px rgba(0, 0, 0, .22);
+  --pv-shadow-composer: 0 16px 42px rgba(0, 0, 0, .30), 0 1px 3px rgba(0, 0, 0, .22);
+  --pv-shadow-bubble: 0 1px 2px rgba(0, 0, 0, .18);
+}
+button { font: inherit; color: inherit; }
+a { color: var(--dsw-alias-link); }
+img { display: block; max-width: 100%; }
+::selection { background: color-mix(in srgb, var(--dsw-alias-brand-primary) 26%, transparent); }
+
+.pv-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+.pv-icon { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; vertical-align: middle; }
+.pv-icon-sm { width: 13px; height: 13px; }
+.pv-icon-lg { width: 18px; height: 18px; }
+
+.pv-app { position: relative; height: 100dvh; width: 100%; min-height: 0; }
+.pv-shell {
+  display: grid;
+  grid-template-columns: var(--pv-sidebar-width) minmax(0, 1fr) 0px;
+  height: 100%;
+  min-height: 0;
+  background: var(--dsw-specific-sidebar-fill);
+  transition: grid-template-columns .35s var(--ds-ease-in-out);
+}
+.pv-shell[data-settings="open"] {
+  grid-template-columns: var(--pv-sidebar-width) minmax(0, 1fr) var(--pv-panel-width);
+}
+
+/* ---------- sidebar ---------- */
+.pv-sidebar {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  padding: 16px 12px 12px;
+  overflow: hidden;
+  background: var(--dsw-specific-sidebar-fill);
+  border-right: .5px solid var(--dsw-alias-border-l3);
+}
+.pv-brand { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 2px 6px 0; margin-bottom: 18px; }
+.pv-brand-mark { width: 22px; height: 22px; flex: none; color: var(--dsw-alias-label-primary); }
+.pv-brand-name { font-size: 18px; line-height: 22px; font-weight: 600; letter-spacing: -.025em; color: var(--dsw-alias-label-primary); white-space: nowrap; }
+.pv-side-badge { margin-left: auto; padding: 2px 6px; border: .5px solid var(--dsw-alias-border-l2); border-radius: 999px; font-size: 9px; line-height: 12px; font-weight: 600; letter-spacing: .1em; color: var(--dsw-alias-label-caption); }
+.pv-new-button {
+  display: flex; align-items: center; gap: 8px; width: 100%; height: 38px; padding: 0 10px;
+  border: .5px solid var(--dsw-alias-border-l2); border-radius: var(--dsw-radius-md);
+  background: var(--dsw-alias-bg-layer-2); color: var(--dsw-alias-label-primary);
+  font-size: 13px; line-height: 18px; cursor: pointer; text-align: left;
+}
+.pv-new-button:hover { background: var(--dsw-alias-bg-layer-3); border-color: var(--dsw-alias-border-l3); }
+.pv-new-session-row { display: flex; align-items: center; gap: 6px; }
+.pv-new-session-row .pv-new-button { flex: 1 1 auto; width: auto; min-width: 0; }
+.pv-new-button .pv-icon { color: var(--dsw-alias-label-secondary); }
+.pv-kbd { margin-left: auto; padding: 1px 5px; border: .5px solid var(--dsw-alias-border-l2); border-radius: 5px; color: var(--dsw-alias-label-caption); font-family: var(--pv-font-mono); font-size: 9px; line-height: 14px; font-weight: 400; background: transparent; }
+.pv-nav { display: flex; flex-direction: column; gap: 2px; margin-top: 14px; }
+.pv-nav-item {
+  display: flex; align-items: center; gap: 8px; width: 100%; height: 32px; padding: 0 9px;
+  border: 0; border-radius: 8px; background: transparent; color: var(--dsw-alias-label-secondary);
+  font-size: 13px; line-height: 18px; text-align: left; cursor: pointer;
+}
+.pv-nav-item .pv-icon { color: var(--dsw-alias-label-tertiary); }
+.pv-nav-item:hover { background: var(--dsw-alias-interactive-bg-hover); color: var(--dsw-alias-label-primary); }
+.pv-workspaces { flex: 1; min-height: 0; margin-top: 22px; overflow-y: auto; overflow-x: hidden; scrollbar-width: none; }
+.pv-workspaces::-webkit-scrollbar { display: none; }
+.pv-section-label { padding: 0 8px; margin-bottom: 8px; color: var(--dsw-alias-label-caption); font-size: 11px; line-height: 16px; letter-spacing: .03em; }
+.pv-folder-row { display: flex; align-items: center; gap: 8px; height: 30px; padding: 0 8px; color: var(--dsw-alias-label-secondary); font-size: 12px; line-height: 18px; }
+.pv-folder-row .pv-icon { color: var(--dsw-alias-label-tertiary); }
+.pv-workspace-count { margin-left: auto; color: var(--dsw-alias-label-caption); font-size: 11px; }
+.pv-session-list { display: flex; flex-direction: column; gap: 2px; margin-top: 2px; }
+.pv-session {
+  display: flex; align-items: center; gap: 8px; width: 100%; min-height: 32px; padding: 6px 9px;
+  border: 0; border-radius: 8px; background: transparent; color: var(--dsw-alias-label-secondary);
+  font-size: 12px; line-height: 17px; text-align: left; cursor: pointer;
+}
+.pv-session:hover { background: var(--dsw-alias-interactive-bg-hover); color: var(--dsw-alias-label-primary); }
+.pv-session.is-active { background: var(--dsw-specific-sidebar-nav-item-active); color: var(--dsw-alias-label-primary); font-weight: 500; }
+.pv-session-dot { width: 5px; height: 5px; flex: none; border-radius: 50%; background: var(--dsw-alias-label-caption); opacity: .55; }
+.pv-session.is-active .pv-session-dot { background: var(--dsw-alias-brand-primary); opacity: 1; }
+.pv-session-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pv-session-meta { margin-left: auto; color: var(--dsw-alias-label-caption); font-size: 10px; white-space: nowrap; }
+.pv-sidebar-footer { display: flex; align-items: center; gap: 8px; margin-top: auto; padding-top: 10px; border-top: .5px solid var(--dsw-alias-border-l2); }
+.pv-sidebar-footer .pv-nav-item { flex: 1; }
+.pv-account-dot { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; flex: none; background: var(--dsw-alias-bg-module-platform); border: .5px solid var(--dsw-alias-border-l2); color: var(--dsw-alias-label-secondary); font-size: 10px; font-weight: 600; letter-spacing: .03em; }
+
+/* ---------- centre column, mirroring the host's stacked surfaces ---------- */
+.pv-center { display: flex; flex-direction: column; min-width: 0; min-height: 0; overflow: hidden; background: var(--dsw-alias-bg-base); }
+.pv-convo { display: flex; flex: 1; flex-direction: column; min-width: 0; min-height: 0; overflow: hidden; background: var(--dsw-alias-bg-base); }
+.pv-header { flex: none; display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px 20px; padding: 18px 28px 0; border-bottom: .5px solid var(--dsw-alias-border-l3); }
+.pv-header-copy { min-width: 0; }
+.pv-title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; min-width: 0; }
+.pv-title { margin: 0; min-width: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 16px; line-height: 24px; font-weight: 600; letter-spacing: .005em; color: var(--dsw-alias-label-primary); }
+.pv-chip { display: inline-flex; align-items: center; height: 20px; padding: 0 8px; border: .5px solid var(--dsw-alias-border-l2); border-radius: 999px; background: color-mix(in srgb, var(--dsw-alias-bg-layer-1) 55%, transparent); color: var(--dsw-alias-label-secondary); font-size: 11px; line-height: 18px; white-space: nowrap; }
+.pv-chip-accent { color: var(--dsw-alias-label-primary); border-color: color-mix(in srgb, var(--dsw-alias-brand-primary) 35%, var(--dsw-alias-border-l2)); }
+.pv-tabs { display: flex; align-items: flex-start; gap: 22px; margin-top: 12px; }
+.pv-tab { position: relative; padding: 4px 0 12px; border: 0; background: transparent; color: var(--dsw-alias-label-secondary); font-size: 13px; line-height: 20px; cursor: default; }
+.pv-tab[aria-selected="true"] { color: var(--dsw-alias-label-primary); font-weight: 500; }
+.pv-tab[aria-selected="true"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: -.5px; height: 2px; border-radius: 2px 2px 0 0; background: var(--dsw-alias-label-primary); }
+.pv-tab-more { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; margin-top: -2px; border: 0; border-radius: 8px; background: transparent; color: var(--dsw-alias-label-secondary); cursor: pointer; }
+.pv-tab-more:hover { background: var(--dsw-alias-interactive-bg-hover); color: var(--dsw-alias-label-primary); }
+.pv-header-actions { display: flex; flex: none; align-items: center; gap: 10px; margin-left: auto; padding-top: 2px; }
+
+.pv-preview-tools { display: flex; align-items: center; gap: 9px; min-height: 38px; padding: 4px 6px 4px 10px; border: .5px solid var(--dsw-alias-border-l2); border-radius: 999px; background: color-mix(in srgb, var(--dsw-alias-bg-layer-1) 55%, transparent); color: var(--dsw-alias-label-secondary); backdrop-filter: blur(14px); }
+.pv-preview-tag { color: var(--dsw-alias-label-caption); font-size: 9px; line-height: 14px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+.pv-quick-mode { display: inline-flex; align-items: center; gap: 8px; margin: 0; }
+.pv-quick-label { color: var(--dsw-alias-label-secondary); font-size: 11px; line-height: 16px; white-space: nowrap; }
+.pv-preview-tools .how-switch { flex: none; margin-top: 0; }
+.pv-tool-divider { width: 1px; height: 18px; flex: none; background: var(--dsw-alias-border-l2); }
+.pv-icon-btn { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; flex: none; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--dsw-alias-label-secondary); cursor: pointer; }
+.pv-icon-btn:hover { background: var(--dsw-alias-interactive-bg-hover); color: var(--dsw-alias-label-primary); }
+.pv-icon-btn[aria-expanded="true"] { background: var(--dsw-alias-bg-module-platform); color: var(--dsw-alias-label-primary); }
+#pv-scheme-toggle .pv-icon-moon { display: none; }
+body[data-ds-dark-theme] #pv-scheme-toggle .pv-icon-sun { display: none; }
+body[data-ds-dark-theme] #pv-scheme-toggle .pv-icon-moon { display: inline-block; }
+
+/* ---------- conversation ---------- */
+.pv-scroll { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; scrollbar-width: thin; scrollbar-color: var(--dsw-alias-scrollbar-bg-l1) transparent; }
+.pv-scroll::-webkit-scrollbar { width: 8px; }
+.pv-scroll::-webkit-scrollbar-track { background: transparent; }
+.pv-scroll::-webkit-scrollbar-thumb { background: var(--dsw-alias-scrollbar-bg-l1); border: 2px solid transparent; border-radius: 999px; background-clip: content-box; }
+.pv-messages { display: flex; flex-direction: column; gap: 22px; width: 100%; max-width: 820px; margin: 0 auto; padding: 26px 28px 24px; }
+.pv-user-bubble { align-self: flex-end; max-width: min(560px, 86%); padding: 10px 15px; border: .5px solid var(--dsw-alias-border-l2); border-radius: 17px 17px 5px 17px; background: var(--dsw-specific-bubble); color: var(--dsw-alias-label-primary); font-size: 14px; line-height: 1.65; box-shadow: var(--pv-shadow-bubble); }
+.pv-assistant { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.pv-assistant-head { display: flex; align-items: center; gap: 8px; color: var(--dsw-alias-label-secondary); font-size: 12px; line-height: 18px; }
+.pv-assistant-mark { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 7px; background: var(--dsw-alias-bg-module-platform); border: .5px solid var(--dsw-alias-border-l2); color: var(--dsw-alias-brand-primary); }
+.pv-assistant-name { color: var(--dsw-alias-label-primary); font-weight: 500; }
+.pv-assistant-time { color: var(--dsw-alias-label-caption); font-size: 11px; }
+.pv-assistant-body { color: var(--dsw-alias-label-primary); font-size: 14px; line-height: 1.72; }
+.pv-assistant-body > * { margin: 0; }
+.pv-assistant-body > * + * { margin-top: 12px; }
+.pv-assistant-body ul { padding-left: 1.25em; }
+.pv-assistant-body li { margin: 0; }
+.pv-assistant-body li + li { margin-top: 4px; }
+.pv-assistant-body li::marker { color: var(--dsw-alias-label-tertiary); }
+.pv-assistant-body strong { font-weight: 600; }
+.pv-assistant-body .pv-inline-code { font-family: var(--pv-font-mono); font-size: .9em; padding: 1px 5px; border-radius: 5px; background: var(--dsw-alias-markdown-inline-code); color: var(--dsw-alias-label-primary); white-space: nowrap; }
+.pv-code { overflow: hidden; margin-top: 12px; border: .5px solid var(--dsw-alias-border-l2); border-radius: 12px; background: var(--dsw-alias-markdown-code-block); font-family: var(--pv-font-mono); font-size: 12px; line-height: 1.6; }
+.pv-code-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 10px 6px 12px; border-bottom: .5px solid var(--dsw-alias-border-l1); background: var(--dsw-alias-markdown-code-block-banner); color: var(--dsw-alias-label-secondary); font-family: var(--pv-font-sans); font-size: 11px; line-height: 18px; }
+.pv-code-copy { display: inline-flex; align-items: center; gap: 4px; padding: 2px 5px; border: 0; border-radius: 5px; background: transparent; color: var(--dsw-alias-label-secondary); font-size: 11px; line-height: 16px; cursor: pointer; }
+.pv-code-copy:hover { background: var(--dsw-alias-interactive-bg-hover); color: var(--dsw-alias-label-primary); }
+.pv-code pre { margin: 0; padding: 11px 14px 12px; overflow-x: auto; font: inherit; }
+.pv-code code { color: var(--dsw-alias-label-primary); white-space: pre; }
+.tok-command { color: var(--dsw-alias-link); }
+.tok-string { color: var(--dsw-alias-state-warn-label); }
+.tok-flag { color: var(--dsw-alias-brand-text); }
+.tok-number { color: var(--dsw-alias-state-success-primary); }
+.tok-comment { color: var(--dsw-alias-label-caption); }
+
+.pv-composer-area { flex: none; padding: 4px 28px 14px; }
+.pv-composer-inner { width: 100%; max-width: 820px; margin: 0 auto; }
+.pv-composer { padding: 13px 13px 9px; border: .5px solid var(--dsw-alias-border-l4); border-radius: 20px; background: var(--dsw-specific-input-major); box-shadow: var(--pv-shadow-composer); color: var(--dsw-alias-label-primary); }
+.pv-composer-input { min-height: 24px; padding: 0 4px; color: var(--dsw-alias-label-caption); font-size: 14px; line-height: 22px; }
+.pv-composer-row { display: flex; align-items: center; gap: 8px; margin-top: 16px; }
+.pv-round-btn { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; padding: 0; border: .5px solid transparent; border-radius: 50%; background: var(--dsw-alias-bg-module-platform); color: var(--dsw-alias-label-secondary); cursor: pointer; }
+.pv-round-btn:hover { background: var(--dsw-alias-interactive-bg-hover); color: var(--dsw-alias-label-primary); }
+.pv-model-pill { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border: .5px solid var(--dsw-alias-border-l2); border-radius: 999px; background: var(--dsw-alias-bg-module-platform); color: var(--dsw-alias-label-secondary); font-size: 11px; line-height: 16px; white-space: nowrap; }
+.pv-model-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--dsw-alias-brand-primary); }
+.pv-send { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; background: var(--dsw-alias-button-info-fill); color: var(--dsw-alias-label-on-color); cursor: pointer; }
+.pv-send:hover { background: var(--dsw-alias-button-info-hover); }
+.pv-disclaimer { margin-top: 8px; text-align: center; color: var(--dsw-alias-label-caption); font-size: 11px; line-height: 16px; }
+.pv-preview-disclaimer { margin-top: 2px; text-align: center; color: var(--dsw-alias-label-caption); font-size: 11px; line-height: 16px; }
+.pv-composer-dock { display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 22px; padding-top: 4px; }
+.pv-context-mock { display: inline-flex; align-items: center; gap: 6px; padding: 1px 8px; border-radius: var(--dsw-radius-sm); color: var(--dsw-alias-label-tertiary); font-size: 12px; line-height: 20px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pv-context-ring { width: 12px; height: 12px; border-radius: 50%; background: conic-gradient(var(--dsw-alias-label-tertiary) 0 36%, var(--dsw-alias-border-l3) 36% 100%); -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2px)); mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2px)); }
+
+/* Preview-only New Session view: mirrors the blank hero that owns conversation.hero.brand.mark. */
+.pv-hero-main { display: none; flex: 1; min-width: 0; min-height: 0; overflow-y: auto; }
+.pv-hero-stage { display: flex; flex: 1; flex-direction: column; align-items: center; justify-content: center; width: 100%; min-height: 0; padding: 24px 28px 30px; }
+.pv-hero-stack { display: flex; flex-direction: column; gap: 12px; width: 100%; max-width: 820px; padding-bottom: 32px; }
+.pv-hero-headline { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 10px; color: var(--dsw-alias-label-primary); font-size: 26px; line-height: 32px; font-weight: 500; }
+.pv-hero-title { min-width: 0; }
+.pv-hero-badge { align-self: flex-start; margin-top: 2px; padding: 1px 7px 0; border: .5px solid var(--dsw-alias-interactive-bg-hover); border-radius: 999px; background: var(--dsw-alias-state-business-tertiary); color: var(--dsw-alias-label-primary-bluish); font-family: var(--pv-font-mono); font-size: 12px; line-height: 18px; font-weight: 500; white-space: nowrap; }
+.pv-hero-workspace { display: flex; align-items: center; gap: 4px; min-height: 28px; padding-left: 8px; color: var(--dsw-alias-label-primary); font-size: 13px; line-height: 20px; font-weight: 500; }
+.pv-hero-workspace .pv-icon { color: var(--dsw-alias-label-primary); }
+.pv-hero-composer { padding: 16px 16px 12px; border-radius: 24px; }
+.pv-hero-composer .pv-composer-input { display: flex; align-items: flex-start; min-height: 52px; padding-top: 2px; font-size: 14px; line-height: 24px; white-space: normal; }
+.pv-shell[data-view="hero"] .pv-header { padding-top: 12px; padding-bottom: 12px; }
+.pv-shell[data-view="hero"] .pv-header-copy { display: none; }
+.pv-shell[data-view="hero"] .pv-scroll,
+.pv-shell[data-view="hero"] .pv-composer-area { display: none; }
+.pv-shell[data-view="hero"] .pv-hero-main { display: flex; }
+
+/* ---------- settings preview column ---------- */
+.pv-settings { display: flex; flex-direction: column; min-width: 0; min-height: 0; overflow: hidden; background: var(--dsw-alias-bg-layer-1); border-left: .5px solid var(--dsw-alias-border-l3); opacity: 1; transform: none; transition: opacity .24s ease, transform .32s var(--ds-ease-in-out), visibility .24s ease; }
+.pv-shell:not([data-settings="open"]) .pv-settings { visibility: hidden; opacity: 0; transform: translateX(16px); pointer-events: none; border-left-color: transparent; }
+.pv-settings-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex: none; padding: 20px 18px 14px 20px; border-bottom: .5px solid var(--dsw-alias-border-l2); }
+.pv-settings-id { display: flex; align-items: flex-start; gap: 10px; min-width: 0; }
+.pv-plugin-mark { width: 34px; height: 34px; flex: none; margin-top: 1px; }
+.pv-eyebrow { color: var(--dsw-alias-label-caption); font-size: 10px; line-height: 14px; font-weight: 600; letter-spacing: .12em; }
+.pv-settings-head h2 { margin: 5px 0 3px; color: var(--dsw-alias-label-primary); font-size: 16px; line-height: 22px; font-weight: 600; }
+.pv-settings-head p { margin: 0; color: var(--dsw-alias-label-secondary); font-size: 11px; line-height: 16px; }
+.pv-settings-body { flex: 1; min-height: 0; overflow-y: auto; padding: 0 20px 18px; scrollbar-width: thin; scrollbar-color: var(--dsw-alias-scrollbar-bg-l1) transparent; }
+body[data-hoshino-watch] .pv-settings .how-settings { padding-top: 4px; border-bottom: 0; }
+body[data-hoshino-watch] .pv-settings .how-desc { max-width: none; }
+body[data-hoshino-watch] .how-chevron,
+body[data-hoshino-watch] .how-next-icon { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.pv-preview-note { display: flex; align-items: flex-start; gap: 8px; margin: 0 0 16px; color: var(--dsw-alias-label-caption); font-size: 11px; line-height: 16px; }
+.pv-note-dot { width: 6px; height: 6px; flex: none; margin-top: 5px; border-radius: 50%; background: var(--dsw-alias-brand-primary); }
+.pv-scheme-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 14px; border-top: .5px solid var(--dsw-alias-border-l2); }
+.pv-field-label { color: var(--dsw-alias-label-primary); font-size: 12px; line-height: 18px; font-weight: 500; }
+.pv-field-help { max-width: 200px; margin-top: 3px; color: var(--dsw-alias-label-secondary); font-size: 11px; line-height: 16px; }
+.pv-credit { margin: 18px 0 0; padding-top: 12px; border-top: .5px solid var(--dsw-alias-border-l2); color: var(--dsw-alias-label-caption); font-size: 11px; line-height: 17px; }
+
+/* ---------- motion ---------- */
+.pv-shell, .pv-sidebar, .pv-center, .pv-convo, .pv-settings, .pv-composer, .pv-user-bubble, .pv-code, .pv-code-head, .pv-new-button, .pv-preview-tools, .pv-chip, .pv-session, .pv-nav-item, .pv-icon-btn, .pv-round-btn, .pv-send, .pv-model-pill, .pv-assistant-mark {
+  transition: background-color .32s ease, border-color .24s ease, color .24s ease, box-shadow .32s ease;
+}
+.pv-shell { transition: grid-template-columns .35s var(--ds-ease-in-out), background-color .32s ease; }
+
+@media (max-width: 1100px) {
+  .pv-shell, .pv-shell[data-settings="open"] { grid-template-columns: minmax(0, 1fr); }
+  .pv-sidebar { display: none; }
+  .pv-settings { position: fixed; z-index: 30; top: 12px; right: 12px; bottom: 12px; width: min(360px, calc(100vw - 24px)); height: auto; border: .5px solid var(--dsw-alias-border-l3); border-radius: var(--dsw-radius-xl); box-shadow: var(--pv-shadow-panel); background: color-mix(in srgb, var(--dsw-alias-bg-layer-1) 92%, transparent); backdrop-filter: blur(22px); }
+  .pv-shell:not([data-settings="open"]) .pv-settings { border-color: transparent; }
+}
+@media (max-width: 760px) {
+  .pv-header { padding: 14px 16px 0; gap: 8px 12px; }
+  .pv-title { font-size: 15px; line-height: 22px; }
+  .pv-header-actions { width: 100%; margin-left: 0; padding-top: 0; }
+  .pv-preview-tools { gap: 6px; padding: 3px 4px 3px 8px; min-height: 36px; }
+  .pv-tool-divider { height: 16px; }
+  .pv-messages { padding: 20px 16px 18px; gap: 18px; }
+  .pv-user-bubble { max-width: 92%; }
+  .pv-composer-area { padding: 2px 14px 10px; }
+  .pv-scheme-row { align-items: flex-start; flex-direction: column; gap: 10px; }
+  .pv-settings-head { padding: 18px 14px 12px 16px; }
+  .pv-settings-body { padding: 0 16px 16px; }
+  .pv-chip:not(.pv-chip-accent) { display: none; }
+  .pv-shell[data-view="hero"] .pv-header { padding: 14px 16px 12px; }
+  .pv-hero-stage { padding: 18px 16px 24px; }
+  .pv-hero-headline { gap: 10px 8px; font-size: 22px; line-height: 28px; }
+  .pv-hero-stack { gap: 10px; }
+  .pv-hero-composer .pv-composer-input { min-height: 46px; }
+}
+@media (max-width: 440px) {
+  .pv-title { font-size: 14px; }
+  .pv-header-actions { margin-left: 0; }
+  .pv-header { justify-content: flex-start; }
+  .pv-subtitle, .pv-chip { display: none; }
+  .pv-preview-tools { align-self: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pv-shell, .pv-sidebar, .pv-center, .pv-convo, .pv-settings, .pv-composer, .pv-user-bubble, .pv-code, .pv-code-head, .pv-new-button, .pv-preview-tools, .pv-chip, .pv-session, .pv-nav-item, .pv-icon-btn, .pv-round-btn, .pv-send, .pv-model-pill, .pv-assistant-mark {
+    transition: none !important;
+  }
+}
+</style>
+<style data-skin>
+__SKIN_CSS__
+</style>
+</head>
+<body data-hoshino-watch data-hoshino-watch-mode="anime" data-hoshino-watch-presence="standard">
+<div data-hoshino-watch-wall aria-hidden="true">
+  <div data-hoshino-watch-layer="a"></div>
+  <div data-hoshino-watch-layer="b"></div>
+  <div data-hoshino-watch-veil></div>
+</div>
+
+<svg class="pv-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="i-fish" viewBox="0 0 24 24">
+    <path d="M3.8 12c2.9-4.1 6.4-4.2 9.2-.1 2.8-4.1 6.3-4 9.2.1-2.9 4.1-6.4 4.1-9.2 0-2.8 4.1-6.3 4-9.2 0Z"/>
+    <path d="M9.6 8.9c1.4 1.9 1.4 4.3 0 6.2"/>
+    <circle cx="12.8" cy="11" r=".65" fill="currentColor" stroke="none"/>
+  </symbol>
+  <symbol id="i-plus" viewBox="0 0 20 20"><path d="M10 4.5v11M4.5 10h11"/></symbol>
+  <symbol id="i-dots" viewBox="0 0 20 20"><circle cx="5" cy="10" r="1" fill="currentColor" stroke="none"/><circle cx="10" cy="10" r="1" fill="currentColor" stroke="none"/><circle cx="15" cy="10" r="1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-plugin" viewBox="0 0 20 20"><rect x="4" y="4" width="5" height="5" rx="1"/><rect x="11" y="4" width="5" height="5" rx="1"/><rect x="4" y="11" width="5" height="5" rx="1"/><path d="M13.5 11v5M11 13.5h5"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 20 20"><circle cx="10" cy="10" r="6"/><path d="M10 6.5V10l2.4 1.4"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 20 20"><path d="M3.5 6.5A1.5 1.5 0 0 1 5 5h3l1.5 2h5A1.5 1.5 0 0 1 16 8.5v5A1.5 1.5 0 0 1 14.5 15h-9A1.5 1.5 0 0 1 4 13.5z"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 20 20"><path d="M4 6.5h3.2M10.5 6.5H16M4 13.5h5.5M12.8 13.5H16"/><circle cx="8.8" cy="6.5" r="1.6"/><circle cx="11.2" cy="13.5" r="1.6"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 20 20"><circle cx="10" cy="10" r="3.25"/><path d="M10 2.7v1.5M10 15.8v1.5M2.7 10h1.5M15.8 10h1.5M4.8 4.8l1.1 1.1M14.1 14.1l1.1 1.1M15.2 4.8l-1.1 1.1M5.9 14.1l-1.1 1.1"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 20 20"><path d="M16.2 12.3A6.7 6.7 0 0 1 7.7 3.8 6.7 6.7 0 1 0 16.2 12.3Z"/></symbol>
+  <symbol id="i-x" viewBox="0 0 20 20"><path d="M5 5l10 10M15 5 5 15"/></symbol>
+  <symbol id="i-send" viewBox="0 0 20 20"><path d="M10 15.5V4.5M5.5 9 10 4.5 14.5 9"/></symbol>
+  <symbol id="i-next" viewBox="0 0 12 12"><path d="M1.7 6h7M5.9 2.8 9.1 6l-3.2 3.2"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 20 20"><rect x="7" y="7" width="8" height="8" rx="1.5"/><path d="M12.5 7V5.5A1.5 1.5 0 0 0 11 4H5.5A1.5 1.5 0 0 0 4 5.5V11a1.5 1.5 0 0 0 1.5 1.5H7"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 20 20"><path d="M10 3.2c.5 3.6 2.2 5.3 5.8 5.8-3.6.5-5.3 2.2-5.8 5.8-.5-3.6-2.2-5.3-5.8-5.8 3.6-.5 5.3-2.2 5.8-5.8Z"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 12 8"><path d="M1 1.5 6 6.5l5-5"/></symbol>
+</svg>
+
+<div class="pv-app">
+  <div class="pv-shell" id="pv-shell" data-settings="closed" data-view="chat">
+    <aside class="pv-sidebar" aria-label="应用侧栏（预览）">
+      <div class="pv-brand">
+        <svg class="pv-brand-mark pv-icon-lg" aria-hidden="true"><use href="#i-fish"/></svg>
+        <span class="pv-brand-name">deepseek</span>
+        <span class="pv-side-badge">PREVIEW</span>
+      </div>
+      <div class="pv-new-session-row">
+        <button type="button" class="pv-new-button" id="pv-new-session" title="切换到新会话预览">
+          <svg class="pv-icon" aria-hidden="true"><use href="#i-plus"/></svg>
+          <span>新会话</span>
+          <kbd class="pv-kbd">Ctrl N</kbd>
+        </button>
+        <span class="how-new-session-accent" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
+            <ellipse cx="12" cy="12" rx="9" ry="4.3" transform="rotate(-22 12 12)" stroke="currentColor" stroke-width="1.15" opacity=".65"/>
+            <path d="M12 2.8c.7 4.7 2.9 6.9 7.6 7.6-4.7.7-6.9 2.9-7.6 7.6-.7-4.7-2.9-6.9-7.6-7.6 4.7-.7 6.9-2.9 7.6-7.6Z" fill="currentColor"/>
+          </svg>
+        </span>
+      </div>
+      <nav class="pv-nav" aria-label="主导航（预览）">
+        <button type="button" class="pv-nav-item"><svg class="pv-icon" aria-hidden="true"><use href="#i-plugin"/></svg><span>插件</span></button>
+        <button type="button" class="pv-nav-item"><svg class="pv-icon" aria-hidden="true"><use href="#i-clock"/></svg><span>自动化任务</span></button>
+        <button type="button" class="pv-nav-item"><svg class="pv-icon" aria-hidden="true"><use href="#i-dots"/></svg><span>更多</span></button>
+      </nav>
+      <div class="pv-workspaces">
+        <div class="pv-section-label">工作区</div>
+        <div class="pv-folder-row">
+          <svg class="pv-icon" aria-hidden="true"><use href="#i-folder"/></svg>
+          <span>deepseek</span>
+          <span class="pv-workspace-count">4</span>
+        </div>
+        <div class="pv-session-list" aria-label="会话列表（预览）">
+          <button type="button" class="pv-session is-active" id="pv-sample-session" aria-current="true" title="返回示例对话">
+            <span class="pv-session-dot" aria-hidden="true"></span>
+            <span class="pv-session-label">周末安排与睡前提醒</span>
+            <span class="pv-session-meta">现在就</span>
+          </button>
+          <button type="button" class="pv-session">
+            <span class="pv-session-dot" aria-hidden="true"></span>
+            <span class="pv-session-label">星野主题插件</span>
+            <span class="pv-session-meta">12 分钟</span>
+          </button>
+          <button type="button" class="pv-session">
+            <span class="pv-session-dot" aria-hidden="true"></span>
+            <span class="pv-session-label">阿拜多斯配色笔记</span>
+            <span class="pv-session-meta">1 小时</span>
+          </button>
+          <button type="button" class="pv-session">
+            <span class="pv-session-dot" aria-hidden="true"></span>
+            <span class="pv-session-label">复习计划拆解</span>
+            <span class="pv-session-meta">昨天</span>
+          </button>
+        </div>
+      </div>
+      <div class="pv-sidebar-footer">
+        <button type="button" class="pv-nav-item" id="pv-sidebar-settings" title="打开设置预览">
+          <svg class="pv-icon" aria-hidden="true"><use href="#i-sliders"/></svg>
+          <span>设置</span>
+        </button>
+        <span class="pv-account-dot" aria-hidden="true">DS</span>
+      </div>
+    </aside>
+
+    <section class="pv-center" aria-label="对话与新会话（预览）">
+      <div class="pv-convo">
+        <header class="pv-header">
+          <div class="pv-header-copy">
+            <div class="pv-title-row">
+              <h1 class="pv-title">周末安排与睡前提醒</h1>
+              <span class="pv-chip">标准模式</span>
+            </div>
+            <nav class="pv-tabs" aria-label="会话视图">
+              <button type="button" class="pv-tab" aria-selected="true">对话</button>
+              <button type="button" class="pv-tab" aria-selected="false">轨迹</button>
+              <button type="button" class="pv-tab-more" aria-label="更多视图" title="更多视图">
+                <svg class="pv-icon pv-icon-sm" aria-hidden="true"><use href="#i-dots"/></svg>
+              </button>
+            </nav>
+          </div>
+          <div class="pv-header-actions">
+            <div class="pv-preview-tools" aria-label="皮肤预览控制">
+              <span class="pv-preview-tag">预览</span>
+              <span class="pv-quick-mode">
+                <span class="pv-quick-label">二次元模式</span>
+                <button type="button" class="how-switch" id="pv-quick-switch" role="switch" aria-checked="true" aria-label="二次元模式（预览快速开关）" title="二次元模式（预览快速开关）">
+                  <span class="how-switch-thumb" aria-hidden="true"></span>
+                </button>
+              </span>
+              <span class="pv-tool-divider" aria-hidden="true"></span>
+              <button type="button" class="pv-icon-btn" id="pv-scheme-toggle" aria-label="切换到深色外观（预览）" title="切换到深色外观（预览）">
+                <svg class="pv-icon pv-icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+                <svg class="pv-icon pv-icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+              </button>
+              <button type="button" class="pv-icon-btn" id="pv-settings-toggle" aria-label="打开设置预览" title="打开设置预览" aria-expanded="false" aria-controls="pv-settings">
+                <svg class="pv-icon" aria-hidden="true"><use href="#i-sliders"/></svg>
+              </button>
+            </div>
+          </div>
+        </header>
+
+        <div class="pv-scroll" id="pv-scroll">
+          <div class="pv-messages">
+            <div class="pv-user-bubble">帮我把周末安排得轻松一点，顺便提醒我早点睡。</div>
+            <article class="pv-assistant">
+              <div class="pv-assistant-head">
+                <span class="pv-assistant-mark" aria-hidden="true"><svg class="pv-icon pv-icon-sm"><use href="#i-spark"/></svg></span>
+                <span class="pv-assistant-name">DeepSeek</span>
+                <span class="pv-assistant-time">刚刚</span>
+              </div>
+              <div class="pv-assistant-body">
+                <p>可以。把周末拆成三个小段，会比排满更舒服：</p>
+                <ul>
+                  <li><strong>周六上午</strong>：自然醒，不设闹钟；</li>
+                  <li><strong>周六下午</strong>：整理房间，顺便采购；</li>
+                  <li><strong>周日上午</strong>：出门走走，下午留给自己收尾。</li>
+                </ul>
+                <p>睡前提醒可以交给自动化任务，例如：</p>
+                <div class="pv-code">
+                  <div class="pv-code-head">
+                    <span>schedule</span>
+                    <button type="button" class="pv-code-copy" aria-label="复制示例命令">
+                      <svg class="pv-icon pv-icon-sm" aria-hidden="true"><use href="#i-copy"/></svg>
+                      <span class="pv-code-copy-label">复制</span>
+                    </button>
+                  </div>
+                  <pre><code><span class="tok-command">/schedule</span> add <span class="tok-string">"睡觉"</span> <span class="tok-flag">--at</span> <span class="tok-number">23:30</span> <span class="tok-flag">--repeat</span> daily</code></pre>
+                </div>
+                <p>今晚把手机放到伸手够不到的地方，<span class="pv-inline-code">23:30</span> 左右睡。晚安。</p>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <footer class="pv-composer-area">
+          <div class="pv-composer-inner">
+            <div class="pv-composer">
+              <div class="pv-composer-input">给 DeepSeek 发消息…</div>
+              <div class="pv-composer-row">
+                <button type="button" class="pv-round-btn" aria-label="添加附件（预览）" title="添加附件（预览）">
+                  <svg class="pv-icon" aria-hidden="true"><use href="#i-plus"/></svg>
+                </button>
+                <button type="button" class="pv-model-pill" aria-label="模型：DeepSeek 标准（预览）" title="模型选择（预览）">
+                  <span class="pv-model-dot" aria-hidden="true"></span>
+                  <span>DeepSeek</span>
+                  <span>标准</span>
+                </button>
+                <span class="how-composer-chibi" aria-hidden="true"><span class="how-composer-chibi__art"></span></span>
+                <span style="flex:1"></span>
+                <button type="button" class="pv-send" aria-label="发送（预览）" title="发送（预览）">
+                  <svg class="pv-icon" aria-hidden="true"><use href="#i-send"/></svg>
+                </button>
+              </div>
+            </div>
+            <div class="pv-composer-dock">
+              <span class="pv-context-mock" aria-hidden="true"><span class="pv-context-ring"></span><span>36% 上下文</span></span>
+            </div>
+            <div class="pv-disclaimer">内容由 AI 生成，请核实重要信息。</div>
+            <div class="pv-preview-disclaimer">主题预览：轮播已加速至 10 秒；设置不会保存。</div>
+          </div>
+        </footer>
+
+        <div class="pv-hero-main" id="pv-hero-main" aria-label="新会话（预览）">
+          <div class="pv-hero-stage">
+            <div class="pv-hero-stack">
+              <div class="pv-hero-headline">
+                <span class="how-hero-mark" aria-hidden="true" style="width:34px;height:34px">
+                  <span class="how-hero-mark__chibi"></span>
+                  <span class="how-hero-mark__halo">
+                    <svg viewBox="0 0 36 36" width="34" height="34" fill="none" aria-hidden="true">
+                      <g transform="rotate(-18 18 18)" stroke="currentColor" stroke-linecap="round">
+                        <ellipse cx="18" cy="18" rx="12.2" ry="6.1" stroke-width="1.35"/>
+                        <ellipse cx="18" cy="18" rx="9" ry="4.4" stroke-width=".9" opacity=".72"/>
+                        <ellipse cx="18" cy="18" rx="5.6" ry="2.75" stroke-width="1.15"/>
+                        <path d="M3.2 18h2.4M30.4 18h2.4" stroke-width="1.15"/>
+                      </g>
+                      <path d="M28.2 6.3l1.2 2.5 2.5 1.2-2.5 1.2-1.2 2.5-1.2-2.5-2.5-1.2 2.5-1.2z" fill="currentColor"/>
+                    </svg>
+                  </span>
+                </span>
+                <span class="pv-hero-title">探索未至之境</span>
+                <span class="pv-hero-badge">预览版</span>
+              </div>
+              <div class="pv-hero-workspace">
+                <svg class="pv-icon" aria-hidden="true"><use href="#i-folder"/></svg>
+                <span>deepseek</span>
+                <svg class="pv-icon pv-icon-sm" aria-hidden="true"><use href="#i-chevron"/></svg>
+              </div>
+              <div class="pv-composer pv-hero-composer">
+                <div class="pv-composer-input">描述你想要构建的内容, / 调用指令, @ 文件或对话</div>
+                <div class="pv-composer-row">
+                  <button type="button" class="pv-round-btn" aria-label="添加附件（预览）" title="添加附件（预览）">
+                    <svg class="pv-icon" aria-hidden="true"><use href="#i-plus"/></svg>
+                  </button>
+                  <button type="button" class="pv-model-pill" aria-label="模型：DeepSeek 标准（预览）" title="模型选择（预览）">
+                    <span class="pv-model-dot" aria-hidden="true"></span>
+                    <span>DeepSeek</span>
+                    <span>标准</span>
+                  </button>
+                  <span style="flex:1"></span>
+                  <button type="button" class="pv-send" aria-label="发送（预览）" title="发送（预览）">
+                    <svg class="pv-icon" aria-hidden="true"><use href="#i-send"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="pv-settings" id="pv-settings" aria-label="星野 · 值班中 设置预览">
+      <header class="pv-settings-head">
+        <div class="pv-settings-id">
+          <img class="pv-plugin-mark" src="__ICON_DATA_URI__" alt="" width="34" height="34">
+          <div>
+            <div class="pv-eyebrow">SETTINGS PREVIEW</div>
+            <h2>外观与壁纸</h2>
+            <p>模拟面板，非宿主真实布局 · 正式位置：设置 → 通用 → 星野 · 值班中</p>
+          </div>
+        </div>
+        <button type="button" class="pv-icon-btn" id="pv-settings-close" aria-label="关闭设置预览" title="关闭设置预览">
+          <svg class="pv-icon" aria-hidden="true"><use href="#i-x"/></svg>
+        </button>
+      </header>
+      <div class="pv-settings-body">
+        <div class="how-settings">
+          <div class="how-row">
+            <div class="how-copy">
+              <div class="how-title">星野 · 值班中</div>
+              <div class="how-desc" id="pv-desc-on">开启：全窗口轮播星野壁纸，界面使用黄昏玫瑰配色。</div>
+              <div class="how-desc" id="pv-desc-off" hidden>关闭：皮肤仍启用，仅隐藏角色图片并切换为「墨与沙」成熟配色。</div>
+            </div>
+            <div class="how-mode-control">
+              <div class="how-mode-line">
+                <span class="how-mode-label" id="pv-mode-label">二次元模式</span>
+                <button type="button" class="how-switch" id="pv-mode-switch" role="switch" aria-checked="true" aria-labelledby="pv-mode-label">
+                  <span class="how-switch-thumb" aria-hidden="true"></span>
+                </button>
+              </div>
+              <span class="how-state" id="pv-mode-state" aria-live="polite">当前：值班中</span>
+            </div>
+          </div>
+          <div class="how-panel" id="pv-controls">
+            <div class="how-field">
+              <label class="how-field-label" for="pv-interval">轮播频率</label>
+              <div class="how-select-wrap">
+                <select class="how-select" id="pv-interval">
+                  <option value="0">手动</option>
+                  <option value="300000" selected>每 5 分钟</option>
+                  <option value="900000">每 15 分钟</option>
+                  <option value="1800000">每 30 分钟</option>
+                </select>
+                <svg class="how-chevron" viewBox="0 0 12 8" aria-hidden="true"><use href="#i-chevron"/></svg>
+              </div>
+            </div>
+            <div class="how-field">
+              <span class="how-field-label" id="pv-presence-label">壁纸存在感</span>
+              <div class="how-seg" role="radiogroup" aria-labelledby="pv-presence-label" id="pv-presence">
+                <button type="button" role="radio" class="how-seg-btn" data-presence="subtle" aria-checked="false">克制</button>
+                <button type="button" role="radio" class="how-seg-btn" data-presence="standard" aria-checked="true">标准</button>
+                <button type="button" role="radio" class="how-seg-btn" data-presence="clear" aria-checked="false">清透</button>
+              </div>
+            </div>
+            <div class="how-wall-row">
+              <img class="how-thumb" id="pv-thumb" alt="" decoding="async">
+              <div class="how-wall-meta">
+                <div class="how-kicker">当前壁纸</div>
+                <div class="how-wall-name" id="pv-slide-name" aria-live="polite">阿拜多斯夕阳</div>
+              </div>
+              <button type="button" class="how-next" id="pv-next" title="下一张">
+                <svg class="how-next-icon" viewBox="0 0 12 12" aria-hidden="true"><use href="#i-next"/></svg>
+                <span>下一张</span>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="pv-preview-note" id="pv-auto-note">
+          <span class="pv-note-dot" aria-hidden="true"></span>
+          <span id="pv-auto-note-text">预览自动轮播已加速，每 10 秒换一张；实际插件按上方所选间隔运行。</span>
+        </div>
+        <div class="pv-scheme-row">
+          <div>
+            <div class="pv-field-label">外观（预览）</div>
+            <div class="pv-field-help">正式插件会跟随 DSH 的「外观」设置。</div>
+          </div>
+          <div class="how-seg" role="radiogroup" aria-label="外观预览">
+            <button type="button" class="how-seg-btn" data-scheme-choice="light" role="radio" aria-checked="true">浅色</button>
+            <button type="button" class="how-seg-btn" data-scheme-choice="dark" role="radio" aria-checked="false">深色</button>
+          </div>
+        </div>
+        <p class="pv-credit">壁纸来自本地星野图包；图标为原创光环图形。<br>本页是独立效果预览：不保存设置，对话区为静态示例，仅皮肤控件可交互。</p>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<script>
+//__PREVIEW_SCRIPT__
+</script>
+</body>
+</html>

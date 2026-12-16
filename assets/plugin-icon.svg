@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" role="img" aria-label="Hoshino halo">
+  <g fill="none" stroke="#e36a8a" stroke-linecap="round">
+    <circle cx="18" cy="18" r="11.16" stroke-width="1.44"/>
+    <circle cx="18" cy="18" r="7.92" stroke-width="0.94" opacity="0.78"/>
+    <circle cx="18" cy="18" r="4.68" stroke-width="1.30"/>
+    <path d="M6.84 18H3.24M29.16 18h3.60" stroke-width="1.22"/>
+  </g>
+  <path d="M15.56 18a2.44 2.44 0 0 1 2.44-2.44V20.44A2.44 2.44 0 0 1 15.56 18Z" fill="#e4a43f"/>
+  <path d="M20.44 18a2.44 2.44 0 0 1-2.44 2.44V15.56A2.44 2.44 0 0 1 20.44 18Z" fill="#4680c2"/>
+  <path d="M18 15.56v4.88" stroke="#fff8f3" stroke-width="0.36" stroke-linecap="round" opacity="0.92"/>
+  <circle cx="16.99" cy="16.92" r="0.72" fill="#fff" opacity="0.46"/>
+</svg>

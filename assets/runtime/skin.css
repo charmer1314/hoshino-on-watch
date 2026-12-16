@@ -1,0 +1,1602 @@
+/* =========================================================================
+   Hoshino · On Watch — full-window wallpaper skin for DeepSeek Harness
+   Scoped entirely to body[data-hoshino-watch]; nothing here applies when the
+   client plugin is disabled.  Browsers: Chromium 118+ (same target as DSH).
+   ========================================================================= */
+
+/* -------------------------------------------------------------------------
+   Anime mode alphas (light and dark share these; presence changes them)
+   ------------------------------------------------------------------------- */
+body[data-hoshino-watch-mode="anime"] {
+  /* The Windows shell stacks three surfaces over the wallpaper stage:
+     frame (sidebar fill) -> center column (base) -> conversation root (base).
+     These alphas are chosen so the combined reveal is roughly 25% at the
+     standard level, 14% at subtle, and 44% at airy. */
+  --how-canvas-a: 0.30;
+  --how-sidebar-a: 0.48;
+  --how-veil: 0.82;
+  --how-body-fallback: 255 247 241;
+}
+body[data-hoshino-watch-mode="anime"][data-ds-dark-theme] {
+  --how-body-fallback: 20 18 31;
+}
+body[data-hoshino-watch-mode="anime"][data-hoshino-watch-presence="subtle"] {
+  --how-canvas-a: 0.42;
+  --how-sidebar-a: 0.58;
+  --how-veil: 1;
+}
+body[data-hoshino-watch-mode="anime"][data-hoshino-watch-presence="clear"] {
+  --how-canvas-a: 0.18;
+  --how-sidebar-a: 0.34;
+  --how-veil: 0.55;
+}
+
+/* -------------------------------------------------------------------------
+   ANIME LIGHT — Abydos afternoon
+   ------------------------------------------------------------------------- */
+body[data-hoshino-watch-mode="anime"] {
+  --dsw-alias-bg-base: rgb(255 247 241 / var(--how-canvas-a)) !important;
+  --dsw-alias-bg-document-preview: #fff7f1 !important;
+  --dsw-alias-label-document-preview: #725e67 !important;
+  --dsw-alias-bg-document-selection: rgb(63 127 182 / 0.30) !important;
+  --dsw-alias-bg-layer-1: rgb(255 252 249 / 0.95) !important;
+  --dsw-alias-bg-layer-2: rgb(255 253 251 / 0.97) !important;
+  --dsw-alias-bg-layer-3: #fffefc !important;
+  --dsw-alias-bg-overlay: rgb(255 252 249 / 0.98) !important;
+  --dsw-alias-bg-module-platform: rgb(255 246 240 / 0.90) !important;
+  --dsw-alias-bg-multi-select: rgb(255 244 237 / 0.94) !important;
+  --dsw-alias-bg-skeleton: rgb(53 38 45 / 0.06) !important;
+  --dsw-alias-bg-mask-drop: rgb(255 252 249 / 0.72) !important;
+  --dsw-alias-bg-mask-1: rgb(48 30 38 / 0.26) !important;
+  --dsw-alias-bg-mask-2: rgb(48 30 38 / 0.12) !important;
+  --dsw-alias-bg-mask-3: rgb(36 22 30 / 0.50) !important;
+  --dsw-alias-bg-mask-photo: rgb(24 16 22 / 0.90) !important;
+  --dsw-alias-border-l1: rgb(188 139 131 / 0.26) !important;
+  --dsw-alias-border-l2: rgb(188 139 131 / 0.40) !important;
+  --dsw-alias-border-l2-darkmode-thin: rgb(188 139 131 / 0.32) !important;
+  --dsw-alias-border-l3: rgb(176 126 118 / 0.50) !important;
+  --dsw-alias-border-l4: rgb(166 114 106 / 0.60) !important;
+  --dsw-alias-border-selected: rgb(194 71 105 / 0.66) !important;
+  --dsw-alias-border-inverted: rgb(255 255 255 / 0.10) !important;
+  --dsw-alias-border-inverted2: rgb(255 255 255 / 0.12) !important;
+
+  --dsw-alias-label-primary: #35262d !important;
+  --dsw-alias-label-secondary: #725e67 !important;
+  --dsw-alias-label-tertiary: #78626c !important;
+  --dsw-alias-label-caption: #7c6670 !important;
+  --dsw-alias-label-dimmed: #cdb8bf !important;
+  --dsw-alias-label-primary-bluish: #235078 !important;
+  --dsw-alias-label-primary-dimmed: #35262d !important;
+  --dsw-alias-label-primary-foreground: #fffdfb !important;
+  --dsw-alias-label-primary-inverted: #fffdfb !important;
+  --dsw-alias-label-on-color: #ffffff !important;
+  --dsw-alias-label-shimmer: rgb(53 38 45 / 0.26) !important;
+  --dsw-alias-menu-icon: #6e5a64 !important;
+
+  --dsw-alias-brand-primary: #c24769 !important;
+  --dsw-alias-brand-primary-invert: #fffdfb !important;
+  --dsw-alias-brand-primary-new-colorprimary-new-color: #3f7fb6 !important;
+  --dsw-alias-brand-text: #a3375a !important;
+  --dsw-alias-button-primary-fill: #c24769 !important;
+  --dsw-alias-button-primary-hover: #ad3a5b !important;
+  --dsw-alias-button-primary-dimmed: #f2cdd6 !important;
+  --dsw-alias-button-info-fill: #c24769 !important;
+  --dsw-alias-button-info-hover: #ad3a5b !important;
+  --dsw-alias-button-contrast-fill: #3a2d35 !important;
+  --dsw-alias-button-elevated-fill: #fffdfb !important;
+  --dsw-alias-button-floating-fill: #fffdfb !important;
+  --dsw-alias-button-floating-hover: #fbf2ec !important;
+  --dsw-alias-button-ghost-active-border: #cfa6a0 !important;
+  --dsw-alias-button-ghost-active-fill: #fae9e3 !important;
+  --dsw-alias-button-ghost-active-hover: #f4ddd6 !important;
+  --dsw-alias-link: #2f6ba0 !important;
+
+  --dsw-alias-state-business-primary: #3f7fb6 !important;
+  --dsw-alias-state-business-tertiary: #e7f0f9 !important;
+  --dsw-alias-state-error-primary: #b83a46 !important;
+  --dsw-alias-state-error-secondary: #d0656e !important;
+  --dsw-alias-state-success-primary: #3f8061 !important;
+  --dsw-alias-state-success-secondary: #66a286 !important;
+  --dsw-alias-state-success-tertiary: #e5f0e9 !important;
+  --dsw-alias-state-warn-primary: #b67b1e !important;
+  --dsw-alias-state-warn-secondary: #d39c47 !important;
+  --dsw-alias-state-warn-tertiary: #f8eedc !important;
+  --dsw-alias-state-warn-label: #996817 !important;
+  --dsw-alias-state-idle-primary: #b9a6ad !important;
+  --dsw-alias-state-done-primary: #a36f2e !important;
+
+  --dsw-alias-markdown-code-block: rgb(251 242 236 / 0.93) !important;
+  --dsw-alias-markdown-code-block-banner: rgb(246 233 226 / 0.93) !important;
+  --dsw-alias-markdown-inline-code: rgb(248 237 231 / 0.95) !important;
+  --dsw-alias-markdown-citation: rgb(245 231 225 / 0.93) !important;
+  --dsw-alias-markdown-tag: rgb(246 232 226 / 0.94) !important;
+  --dsw-alias-markdown-placeholder: rgb(250 238 233 / 0.93) !important;
+  --dsw-alias-markdown-code-segment-selected: rgb(255 252 249 / 0.96) !important;
+  --dsw-alias-markdown-code-segment-unselected: rgb(247 237 232 / 0.92) !important;
+  --dsw-alias-card-fill: #fbf2ec !important;
+  --dsw-alias-card-fill-hover: #f7e9e3 !important;
+  --dsw-alias-card-tile-fill: rgb(255 255 255 / 0.50) !important;
+
+  --dsw-alias-interactive-bg-hover: rgb(84 50 64 / 0.06) !important;
+  --dsw-alias-interactive-bg-active: rgb(84 50 64 / 0.10) !important;
+  --dsw-alias-interactive-bg-hover-accent: rgb(194 71 105 / 0.12) !important;
+  --dsw-alias-interactive-bg-hover-danger: rgb(184 58 70 / 0.06) !important;
+  --dsw-alias-interactive-bg-hover-solid: #fbf1ea !important;
+  --dsw-alias-scrollbar-bg-l1: #e2c9c2 !important;
+  --dsw-alias-scrollbar-bg-l2: #e2c9c2 !important;
+  --dsw-alias-scrollbar-hover-l1: #cfaea6 !important;
+  --dsw-alias-scrollbar-hover-l2: #cfaea6 !important;
+
+  --dsw-alias-toast-bg: #3a2c34 !important;
+  --dsw-alias-toast-label: #fff7f4 !important;
+  --dsw-alias-toast-action: #ffb3c3 !important;
+  --dsw-alias-tooltip-bg: #33262d !important;
+  --dsw-alias-tooltip-label: #fff7f4 !important;
+  --dsw-alias-tooltip-key-bg: #4a3842 !important;
+  --dsw-alias-hovercard-bg: #33262d !important;
+  --dsw-alias-hovercard-label-primary: #fff7f4 !important;
+  --dsw-alias-hovercard-label-secondary: #eed9e0 !important;
+  --dsw-alias-hovercard-label-tertiary: #ceb7c0 !important;
+  --dsw-alias-hovercard-state-done: #c58a2e !important;
+  --dsw-alias-hovercard-state-error: #f08c96 !important;
+  --dsw-alias-switch-thumb: #fffdfb !important;
+  --dsw-alias-trajectory-accent: #c24769 !important;
+  --dsw-alias-turn-trigger-bg: rgb(251 242 236 / 0.88) !important;
+  --dsw-alias-turn-trigger-bg-hover: rgb(248 235 229 / 0.95) !important;
+  --dsw-alias-label-deep-diving: #3f6f9c !important;
+  --dsw-alias-label-deep-diving-shimmer: #bfd9f2 !important;
+
+  --dsw-specific-sidebar-fill: rgb(255 240 231 / var(--how-sidebar-a)) !important;
+  --dsw-specific-sidebar-nav-item-active: rgb(194 71 105 / 0.10) !important;
+  --dsw-specific-sidebar-nav-item-active-accent: rgb(194 71 105 / 0.16) !important;
+  --dsw-specific-menu: rgb(255 251 248 / 0.90) !important;
+  --dsw-menu-surface-fill: rgb(255 251 248 / 0.90) !important;
+  --dsw-alias-menu-group-header-fill: rgb(252 243 238 / 0.95) !important;
+  --dsw-specific-selector: rgb(247 230 223 / 0.90) !important;
+  --dsw-specific-input-major: rgb(255 253 251 / 0.98) !important;
+  --dsw-specific-login-input: rgb(255 250 247 / 0.97) !important;
+  --dsw-specific-bubble: #f8e1df !important;
+  --dsw-specific-bubble-highlight: #f3ced4 !important;
+  --dsw-specific-tip: #f9ebe5 !important;
+  --dsw-specific-guide-hero: #f1d9d5 !important;
+  --dsw-specific-file-upload-track: rgb(53 38 45 / 0.08) !important;
+  --dsw-specific-sidebar-right-flash: #e57a93 !important;
+
+  --dsw-alias-chart-messages: #c24769 !important;
+  --dsw-alias-chart-system: #c58a2e !important;
+  --dsw-alias-chart-tools: #6d7fc2 !important;
+  --dsw-alias-illustration-background: #f9ece5 !important;
+  --dsw-alias-illustration-surface: #fffaf6 !important;
+  --dsw-alias-illustration-backing: #e7c8c1 !important;
+  --dsw-alias-illustration-detail: #d6ada6 !important;
+  --dsw-alias-illustration-inset: #f6e3de !important;
+  --dsw-alias-illustration-shadow: #e7c8c1 !important;
+
+  --dsw-alias-code-diff-added: rgb(63 128 97 / 0.10) !important;
+  --dsw-alias-code-diff-deleted: rgb(184 58 70 / 0.10) !important;
+  --dsw-alias-file-diff-added-bg: #e9f4ec !important;
+  --dsw-alias-file-diff-added-gutter: #f1f9f3 !important;
+  --dsw-alias-file-diff-added-marker: #3f8061 !important;
+  --dsw-alias-file-diff-deleted-bg: #fbe9e8 !important;
+  --dsw-alias-file-diff-deleted-gutter: #fdf3f2 !important;
+  --dsw-alias-file-diff-deleted-marker: #b83a46 !important;
+}
+
+/* -------------------------------------------------------------------------
+   ANIME DARK — Abydos night watch
+   ------------------------------------------------------------------------- */
+body[data-hoshino-watch-mode="anime"][data-ds-dark-theme] {
+  --dsw-alias-bg-base: rgb(20 18 31 / var(--how-canvas-a)) !important;
+  --dsw-alias-bg-document-preview: #14121f !important;
+  --dsw-alias-label-document-preview: #bfb1c4 !important;
+  --dsw-alias-bg-document-selection: rgb(125 178 236 / 0.34) !important;
+  --dsw-alias-bg-layer-1: rgb(29 25 43 / 0.95) !important;
+  --dsw-alias-bg-layer-2: rgb(37 33 54 / 0.97) !important;
+  --dsw-alias-bg-layer-3: #2b2740 !important;
+  --dsw-alias-bg-overlay: rgb(34 29 50 / 0.98) !important;
+  --dsw-alias-bg-module-platform: rgb(27 23 41 / 0.90) !important;
+  --dsw-alias-bg-multi-select: rgb(40 35 58 / 0.92) !important;
+  --dsw-alias-bg-skeleton: rgb(245 236 241 / 0.08) !important;
+  --dsw-alias-bg-mask-drop: rgb(27 23 42 / 0.72) !important;
+  --dsw-alias-bg-mask-1: rgb(9 8 15 / 0.55) !important;
+  --dsw-alias-bg-mask-2: rgb(9 8 15 / 0.24) !important;
+  --dsw-alias-bg-mask-3: rgb(7 6 12 / 0.60) !important;
+  --dsw-alias-bg-mask-photo: rgb(5 4 9 / 0.92) !important;
+  --dsw-alias-border-l1: rgb(255 232 240 / 0.09) !important;
+  --dsw-alias-border-l2: rgb(255 232 240 / 0.15) !important;
+  --dsw-alias-border-l2-darkmode-thin: rgb(255 232 240 / 0.10) !important;
+  --dsw-alias-border-l3: rgb(255 232 240 / 0.21) !important;
+  --dsw-alias-border-l4: rgb(255 232 240 / 0.28) !important;
+  --dsw-alias-border-selected: rgb(240 140 167 / 0.70) !important;
+  --dsw-alias-border-inverted: rgb(255 255 255 / 0.08) !important;
+  --dsw-alias-border-inverted2: rgb(255 255 255 / 0.10) !important;
+
+  --dsw-alias-label-primary: #f5ecf1 !important;
+  --dsw-alias-label-secondary: #bfb1c4 !important;
+  --dsw-alias-label-tertiary: #a594b1 !important;
+  --dsw-alias-label-caption: #9a88a7 !important;
+  --dsw-alias-label-dimmed: #544761 !important;
+  --dsw-alias-label-primary-bluish: #c7ddf6 !important;
+  --dsw-alias-label-primary-dimmed: #f5ecf1 !important;
+  --dsw-alias-label-primary-foreground: #2a1620 !important;
+  --dsw-alias-label-primary-inverted: #2a1620 !important;
+  --dsw-alias-label-on-color: #ffffff !important;
+  --dsw-alias-label-shimmer: rgb(255 255 255 / 0.40) !important;
+  --dsw-alias-menu-icon: #c8b8d0 !important;
+
+  --dsw-alias-brand-primary: #f08ca7 !important;
+  --dsw-alias-brand-primary-invert: #2a1620 !important;
+  --dsw-alias-brand-primary-new-colorprimary-new-color: #7db2ec !important;
+  --dsw-alias-brand-text: #f4a2b8 !important;
+  --dsw-alias-button-primary-fill: #f08ca7 !important;
+  --dsw-alias-button-primary-hover: #f5a1b7 !important;
+  --dsw-alias-button-primary-dimmed: #4b3140 !important;
+  --dsw-alias-button-info-fill: #b84466 !important;
+  --dsw-alias-button-info-hover: #a63a5b !important;
+  --dsw-alias-button-contrast-fill: #e5d7e9 !important;
+  --dsw-alias-button-elevated-fill: #2c2641 !important;
+  --dsw-alias-button-floating-fill: #241f38 !important;
+  --dsw-alias-button-floating-hover: #302943 !important;
+  --dsw-alias-button-ghost-active-border: #665374 !important;
+  --dsw-alias-button-ghost-active-fill: #322a46 !important;
+  --dsw-alias-button-ghost-active-hover: #3b3152 !important;
+  --dsw-alias-link: #7db2ec !important;
+
+  --dsw-alias-state-business-primary: #7db2ec !important;
+  --dsw-alias-state-business-tertiary: #243449 !important;
+  --dsw-alias-state-error-primary: #f18d96 !important;
+  --dsw-alias-state-error-secondary: #f5a6ad !important;
+  --dsw-alias-state-success-primary: #7ebd9c !important;
+  --dsw-alias-state-success-secondary: #98d1b5 !important;
+  --dsw-alias-state-success-tertiary: #223a30 !important;
+  --dsw-alias-state-warn-primary: #e6b163 !important;
+  --dsw-alias-state-warn-secondary: #edc07a !important;
+  --dsw-alias-state-warn-tertiary: #392c1e !important;
+  --dsw-alias-state-warn-label: #edc07a !important;
+  --dsw-alias-state-idle-primary: #65576f !important;
+  --dsw-alias-state-done-primary: #ddb16b !important;
+
+  --dsw-alias-markdown-code-block: rgb(27 24 40 / 0.93) !important;
+  --dsw-alias-markdown-code-block-banner: rgb(34 29 49 / 0.93) !important;
+  --dsw-alias-markdown-inline-code: rgb(43 36 58 / 0.95) !important;
+  --dsw-alias-markdown-citation: rgb(42 35 56 / 0.93) !important;
+  --dsw-alias-markdown-tag: rgb(44 37 60 / 0.94) !important;
+  --dsw-alias-markdown-placeholder: rgb(33 29 50 / 0.93) !important;
+  --dsw-alias-markdown-code-segment-selected: rgb(44 38 64 / 0.96) !important;
+  --dsw-alias-markdown-code-segment-unselected: rgb(29 26 45 / 0.92) !important;
+  --dsw-alias-card-fill: #241f36 !important;
+  --dsw-alias-card-fill-hover: #2c2643 !important;
+  --dsw-alias-card-tile-fill: rgb(255 255 255 / 0.05) !important;
+
+  --dsw-alias-interactive-bg-hover: rgb(255 238 245 / 0.07) !important;
+  --dsw-alias-interactive-bg-active: rgb(255 238 245 / 0.12) !important;
+  --dsw-alias-interactive-bg-hover-accent: rgb(240 140 167 / 0.16) !important;
+  --dsw-alias-interactive-bg-hover-danger: rgb(241 141 150 / 0.12) !important;
+  --dsw-alias-interactive-bg-hover-solid: #2c2641 !important;
+  --dsw-alias-scrollbar-bg-l1: #4a3e59 !important;
+  --dsw-alias-scrollbar-bg-l2: #544568 !important;
+  --dsw-alias-scrollbar-hover-l1: #5d4e6d !important;
+  --dsw-alias-scrollbar-hover-l2: #6b5a7e !important;
+
+  --dsw-alias-toast-bg: #2e243f !important;
+  --dsw-alias-toast-label: #fff6fa !important;
+  --dsw-alias-toast-action: #f2a1b8 !important;
+  --dsw-alias-tooltip-bg: #3b304c !important;
+  --dsw-alias-tooltip-label: #fff6fa !important;
+  --dsw-alias-tooltip-key-bg: #4c3f60 !important;
+  --dsw-alias-hovercard-bg: #251f38 !important;
+  --dsw-alias-hovercard-label-primary: #fff6fa !important;
+  --dsw-alias-hovercard-label-secondary: #d6c5de !important;
+  --dsw-alias-hovercard-label-tertiary: #ad9cbb !important;
+  --dsw-alias-hovercard-state-done: #ddb16b !important;
+  --dsw-alias-hovercard-state-error: #f18d96 !important;
+  --dsw-alias-switch-thumb: #e2d4e3 !important;
+  --dsw-alias-trajectory-accent: #f08ca7 !important;
+  --dsw-alias-turn-trigger-bg: rgb(33 29 50 / 0.88) !important;
+  --dsw-alias-turn-trigger-bg-hover: rgb(40 34 60 / 0.95) !important;
+  --dsw-alias-label-deep-diving: #8fbde9 !important;
+  --dsw-alias-label-deep-diving-shimmer: #f3bfd0 !important;
+
+  --dsw-specific-sidebar-fill: rgb(23 20 33 / var(--how-sidebar-a)) !important;
+  --dsw-specific-sidebar-nav-item-active: rgb(240 140 167 / 0.14) !important;
+  --dsw-specific-sidebar-nav-item-active-accent: rgb(240 140 167 / 0.20) !important;
+  --dsw-specific-menu: rgb(28 24 44 / 0.90) !important;
+  --dsw-menu-surface-fill: rgb(28 24 44 / 0.90) !important;
+  --dsw-alias-menu-group-header-fill: rgb(25 21 40 / 0.95) !important;
+  --dsw-specific-selector: rgb(40 34 58 / 0.90) !important;
+  --dsw-specific-input-major: rgb(32 28 48 / 0.97) !important;
+  --dsw-specific-login-input: rgb(24 21 36 / 0.97) !important;
+  --dsw-specific-bubble: #3b2537 !important;
+  --dsw-specific-bubble-highlight: #4b2e46 !important;
+  --dsw-specific-tip: #1e1a2c !important;
+  --dsw-specific-guide-hero: #3a2b45 !important;
+  --dsw-specific-file-upload-track: rgb(0 0 0 / 0.32) !important;
+  --dsw-specific-sidebar-right-flash: #f08ca7 !important;
+
+  --dsw-alias-chart-messages: #f08ca7 !important;
+  --dsw-alias-chart-system: #e6b163 !important;
+  --dsw-alias-chart-tools: #aeb6f2 !important;
+  --dsw-alias-illustration-background: #241f37 !important;
+  --dsw-alias-illustration-surface: #2a2540 !important;
+  --dsw-alias-illustration-backing: #3a2d4e !important;
+  --dsw-alias-illustration-detail: #5e4d72 !important;
+  --dsw-alias-illustration-inset: #3a2d4e !important;
+  --dsw-alias-illustration-shadow: #3a2d4e !important;
+
+  --dsw-alias-code-diff-added: rgb(126 189 156 / 0.12) !important;
+  --dsw-alias-code-diff-deleted: rgb(241 141 150 / 0.12) !important;
+  --dsw-alias-file-diff-added-bg: #1d2f24 !important;
+  --dsw-alias-file-diff-added-gutter: #18271e !important;
+  --dsw-alias-file-diff-added-marker: #6fbe93 !important;
+  --dsw-alias-file-diff-deleted-bg: #3a1f1e !important;
+  --dsw-alias-file-diff-deleted-gutter: #2a1616 !important;
+  --dsw-alias-file-diff-deleted-marker: #ed7777 !important;
+}
+
+/* -------------------------------------------------------------------------
+   PRO LIGHT — Paper & Sand (下班后 · 纸沙)
+   ------------------------------------------------------------------------- */
+body[data-hoshino-watch-mode="pro"] {
+  --how-body-fallback: 241 238 232;
+  --dsw-alias-bg-base: rgb(241 238 232 / 0.48) !important;
+  --dsw-alias-bg-document-preview: #f1eee8 !important;
+  --dsw-alias-label-document-preview: #69645b !important;
+  --dsw-alias-bg-document-selection: rgb(47 95 92 / 0.28) !important;
+  --dsw-alias-bg-layer-1: #fbfaf7 !important;
+  --dsw-alias-bg-layer-2: #f7f4ef !important;
+  --dsw-alias-bg-layer-3: #fffdfa !important;
+  --dsw-alias-bg-overlay: #fbfaf8 !important;
+  --dsw-alias-bg-module-platform: #f4f0e9 !important;
+  --dsw-alias-bg-multi-select: #f7f4ef !important;
+  --dsw-alias-bg-skeleton: rgb(35 33 31 / 0.06) !important;
+  --dsw-alias-bg-mask-drop: rgb(251 250 247 / 0.72) !important;
+  --dsw-alias-bg-mask-1: rgb(30 28 25 / 0.28) !important;
+  --dsw-alias-bg-mask-2: rgb(30 28 25 / 0.12) !important;
+  --dsw-alias-bg-mask-3: rgb(22 21 19 / 0.52) !important;
+  --dsw-alias-bg-mask-photo: rgb(15 14 13 / 0.90) !important;
+  --dsw-alias-border-l1: rgb(92 80 64 / 0.14) !important;
+  --dsw-alias-border-l2: rgb(92 80 64 / 0.22) !important;
+  --dsw-alias-border-l2-darkmode-thin: rgb(92 80 64 / 0.18) !important;
+  --dsw-alias-border-l3: rgb(92 80 64 / 0.30) !important;
+  --dsw-alias-border-l4: rgb(92 80 64 / 0.40) !important;
+  --dsw-alias-border-selected: rgb(138 106 69 / 0.70) !important;
+  --dsw-alias-border-inverted: rgb(255 255 255 / 0.10) !important;
+  --dsw-alias-border-inverted2: rgb(255 255 255 / 0.12) !important;
+
+  --dsw-alias-label-primary: #23211f !important;
+  --dsw-alias-label-secondary: #625d54 !important;
+  --dsw-alias-label-tertiary: #6b665d !important;
+  --dsw-alias-label-caption: #6f6a61 !important;
+  --dsw-alias-label-dimmed: #c9c2b7 !important;
+  --dsw-alias-label-primary-bluish: #2f5f5c !important;
+  --dsw-alias-label-primary-dimmed: #23211f !important;
+  --dsw-alias-label-primary-foreground: #fffdf8 !important;
+  --dsw-alias-label-primary-inverted: #fffdf8 !important;
+  --dsw-alias-label-on-color: #ffffff !important;
+  --dsw-alias-label-shimmer: rgb(35 33 31 / 0.25) !important;
+  --dsw-alias-menu-icon: #625b51 !important;
+
+  --dsw-alias-brand-primary: #8a6a45 !important;
+  --dsw-alias-brand-primary-invert: #fffdf8 !important;
+  --dsw-alias-brand-primary-new-colorprimary-new-color: #2f5f5c !important;
+  --dsw-alias-brand-text: #755738 !important;
+  --dsw-alias-button-primary-fill: #8a6a45 !important;
+  --dsw-alias-button-primary-hover: #755738 !important;
+  --dsw-alias-button-primary-dimmed: #e3d8c8 !important;
+  --dsw-alias-button-info-fill: #8a6a45 !important;
+  --dsw-alias-button-info-hover: #755738 !important;
+  --dsw-alias-button-contrast-fill: #2b2823 !important;
+  --dsw-alias-button-elevated-fill: #fffdfa !important;
+  --dsw-alias-button-floating-fill: #fffdfa !important;
+  --dsw-alias-button-floating-hover: #f5f2ec !important;
+  --dsw-alias-button-ghost-active-border: #b9af9f !important;
+  --dsw-alias-button-ghost-active-fill: #f1ede5 !important;
+  --dsw-alias-button-ghost-active-hover: #ebe6dc !important;
+  --dsw-alias-link: #2f5f5c !important;
+
+  --dsw-alias-state-business-primary: #2f5f5c !important;
+  --dsw-alias-state-business-tertiary: #e3ebe8 !important;
+  --dsw-alias-state-error-primary: #b2474a !important;
+  --dsw-alias-state-error-secondary: #c66a6c !important;
+  --dsw-alias-state-success-primary: #3f7d62 !important;
+  --dsw-alias-state-success-secondary: #5e9a7f !important;
+  --dsw-alias-state-success-tertiary: #e4efe8 !important;
+  --dsw-alias-state-warn-primary: #a7742a !important;
+  --dsw-alias-state-warn-secondary: #bf8c46 !important;
+  --dsw-alias-state-warn-tertiary: #f2e7d5 !important;
+  --dsw-alias-state-warn-label: #8c5e1e !important;
+  --dsw-alias-state-idle-primary: #b3ada2 !important;
+  --dsw-alias-state-done-primary: #9c6b2f !important;
+
+  --dsw-alias-markdown-code-block: #f6f3ed !important;
+  --dsw-alias-markdown-code-block-banner: #f0ebe2 !important;
+  --dsw-alias-markdown-inline-code: #f2ede5 !important;
+  --dsw-alias-markdown-citation: #ece7de !important;
+  --dsw-alias-markdown-tag: #f1ece4 !important;
+  --dsw-alias-markdown-placeholder: #f7f4ef !important;
+  --dsw-alias-markdown-code-segment-selected: #fcfaf6 !important;
+  --dsw-alias-markdown-code-segment-unselected: #f2eee7 !important;
+  --dsw-alias-card-fill: #f7f4ef !important;
+  --dsw-alias-card-fill-hover: #f2eee7 !important;
+  --dsw-alias-card-tile-fill: #fbfaf7 !important;
+
+  --dsw-alias-interactive-bg-hover: rgb(49 43 35 / 0.06) !important;
+  --dsw-alias-interactive-bg-active: rgb(49 43 35 / 0.10) !important;
+  --dsw-alias-interactive-bg-hover-accent: rgb(138 106 69 / 0.14) !important;
+  --dsw-alias-interactive-bg-hover-danger: rgb(178 71 74 / 0.06) !important;
+  --dsw-alias-interactive-bg-hover-solid: #f5f2ec !important;
+  --dsw-alias-scrollbar-bg-l1: #d7d0c4 !important;
+  --dsw-alias-scrollbar-bg-l2: #d7d0c4 !important;
+  --dsw-alias-scrollbar-hover-l1: #c3bbae !important;
+  --dsw-alias-scrollbar-hover-l2: #c3bbae !important;
+
+  --dsw-alias-toast-bg: #332c27 !important;
+  --dsw-alias-toast-label: #fffbf4 !important;
+  --dsw-alias-toast-action: #d9b781 !important;
+  --dsw-alias-tooltip-bg: #2b2623 !important;
+  --dsw-alias-tooltip-label: #fffbf4 !important;
+  --dsw-alias-tooltip-key-bg: #453b34 !important;
+  --dsw-alias-hovercard-bg: #292521 !important;
+  --dsw-alias-hovercard-label-primary: #fffbf4 !important;
+  --dsw-alias-hovercard-label-secondary: #e5ddd2 !important;
+  --dsw-alias-hovercard-label-tertiary: #c5bcae !important;
+  --dsw-alias-hovercard-state-done: #c8a26c !important;
+  --dsw-alias-hovercard-state-error: #f08a8b !important;
+  --dsw-alias-switch-thumb: #ffffff !important;
+  --dsw-alias-trajectory-accent: #8a6a45 !important;
+  --dsw-alias-turn-trigger-bg: #f2eee7 !important;
+  --dsw-alias-turn-trigger-bg-hover: #e9e3da !important;
+  --dsw-alias-label-deep-diving: #3c6763 !important;
+  --dsw-alias-label-deep-diving-shimmer: #d2dfd9 !important;
+
+  --dsw-specific-sidebar-fill: rgb(234 229 220 / 0.62) !important;
+  --dsw-specific-sidebar-nav-item-active: rgb(138 106 69 / 0.10) !important;
+  --dsw-specific-sidebar-nav-item-active-accent: rgb(138 106 69 / 0.16) !important;
+  --dsw-specific-menu: rgb(251 250 247 / 0.90) !important;
+  --dsw-menu-surface-fill: rgb(251 250 247 / 0.90) !important;
+  --dsw-alias-menu-group-header-fill: rgb(246 243 238 / 0.94) !important;
+  --dsw-specific-selector: #f2eee6 !important;
+  --dsw-specific-input-major: #fbfaf7 !important;
+  --dsw-specific-login-input: #f8f6f2 !important;
+  --dsw-specific-bubble: #eae5dc !important;
+  --dsw-specific-bubble-highlight: #ded7ca !important;
+  --dsw-specific-tip: #f4f1eb !important;
+  --dsw-specific-guide-hero: #dfd5c5 !important;
+  --dsw-specific-file-upload-track: rgb(35 33 31 / 0.08) !important;
+  --dsw-specific-sidebar-right-flash: #8a6a45 !important;
+
+  --dsw-alias-chart-messages: #8a6a45 !important;
+  --dsw-alias-chart-system: #2f5f5c !important;
+  --dsw-alias-chart-tools: #7d6f8c !important;
+  --dsw-alias-illustration-background: #f4f0e9 !important;
+  --dsw-alias-illustration-surface: #fffdfa !important;
+  --dsw-alias-illustration-backing: #d8d0c2 !important;
+  --dsw-alias-illustration-detail: #bcb2a2 !important;
+  --dsw-alias-illustration-inset: #eae5dc !important;
+  --dsw-alias-illustration-shadow: #d8d0c2 !important;
+
+  --dsw-alias-code-diff-added: rgb(63 125 98 / 0.10) !important;
+  --dsw-alias-code-diff-deleted: rgb(178 71 74 / 0.10) !important;
+  --dsw-alias-file-diff-added-bg: #e9f1eb !important;
+  --dsw-alias-file-diff-added-gutter: #f1f7f2 !important;
+  --dsw-alias-file-diff-added-marker: #3f7d62 !important;
+  --dsw-alias-file-diff-deleted-bg: #f7e8e6 !important;
+  --dsw-alias-file-diff-deleted-gutter: #f9f0ee !important;
+  --dsw-alias-file-diff-deleted-marker: #b2474a !important;
+}
+
+/* -------------------------------------------------------------------------
+   PRO DARK — Graphite & Brass (下班后 · 石墨)
+   ------------------------------------------------------------------------- */
+body[data-hoshino-watch-mode="pro"][data-ds-dark-theme] {
+  --how-body-fallback: 17 18 20;
+  --dsw-alias-bg-base: rgb(17 18 20 / 0.48) !important;
+  --dsw-alias-bg-document-preview: #111214 !important;
+  --dsw-alias-label-document-preview: #a7a39a !important;
+  --dsw-alias-bg-document-selection: rgb(134 182 175 / 0.30) !important;
+  --dsw-alias-bg-layer-1: #1b1d20 !important;
+  --dsw-alias-bg-layer-2: #222428 !important;
+  --dsw-alias-bg-layer-3: #282b2f !important;
+  --dsw-alias-bg-overlay: #202226 !important;
+  --dsw-alias-bg-module-platform: #1a1c1f !important;
+  --dsw-alias-bg-multi-select: #202225 !important;
+  --dsw-alias-bg-skeleton: rgb(240 238 232 / 0.08) !important;
+  --dsw-alias-bg-mask-drop: rgb(27 28 30 / 0.72) !important;
+  --dsw-alias-bg-mask-1: rgb(6 6 7 / 0.55) !important;
+  --dsw-alias-bg-mask-2: rgb(6 6 7 / 0.24) !important;
+  --dsw-alias-bg-mask-3: rgb(4 4 5 / 0.60) !important;
+  --dsw-alias-bg-mask-photo: rgb(3 3 4 / 0.92) !important;
+  --dsw-alias-border-l1: rgb(255 243 224 / 0.08) !important;
+  --dsw-alias-border-l2: rgb(255 243 224 / 0.14) !important;
+  --dsw-alias-border-l2-darkmode-thin: rgb(255 243 224 / 0.10) !important;
+  --dsw-alias-border-l3: rgb(255 243 224 / 0.20) !important;
+  --dsw-alias-border-l4: rgb(255 243 224 / 0.28) !important;
+  --dsw-alias-border-selected: rgb(200 162 108 / 0.70) !important;
+  --dsw-alias-border-inverted: rgb(255 255 255 / 0.08) !important;
+  --dsw-alias-border-inverted2: rgb(255 255 255 / 0.10) !important;
+
+  --dsw-alias-label-primary: #f0eee8 !important;
+  --dsw-alias-label-secondary: #a7a39a !important;
+  --dsw-alias-label-tertiary: #98938a !important;
+  --dsw-alias-label-caption: #8f897f !important;
+  --dsw-alias-label-dimmed: #4a4843 !important;
+  --dsw-alias-label-primary-bluish: #bfe0da !important;
+  --dsw-alias-label-primary-dimmed: #f0eee8 !important;
+  --dsw-alias-label-primary-foreground: #211b14 !important;
+  --dsw-alias-label-primary-inverted: #211b14 !important;
+  --dsw-alias-label-on-color: #ffffff !important;
+  --dsw-alias-label-shimmer: rgb(255 255 255 / 0.40) !important;
+  --dsw-alias-menu-icon: #b4b0a6 !important;
+
+  --dsw-alias-brand-primary: #c8a26c !important;
+  --dsw-alias-brand-primary-invert: #211b14 !important;
+  --dsw-alias-brand-primary-new-colorprimary-new-color: #86b6af !important;
+  --dsw-alias-brand-text: #d8b580 !important;
+  --dsw-alias-button-primary-fill: #c8a26c !important;
+  --dsw-alias-button-primary-hover: #d8b580 !important;
+  --dsw-alias-button-primary-dimmed: #3a3226 !important;
+  --dsw-alias-button-info-fill: #8f6e42 !important;
+  --dsw-alias-button-info-hover: #826035 !important;
+  --dsw-alias-button-contrast-fill: #dcd7ce !important;
+  --dsw-alias-button-elevated-fill: #24262a !important;
+  --dsw-alias-button-floating-fill: #1e2023 !important;
+  --dsw-alias-button-floating-hover: #282b2f !important;
+  --dsw-alias-button-ghost-active-border: #5a554c !important;
+  --dsw-alias-button-ghost-active-fill: #2a2c30 !important;
+  --dsw-alias-button-ghost-active-hover: #323539 !important;
+  --dsw-alias-link: #86b6af !important;
+
+  --dsw-alias-state-business-primary: #86b6af !important;
+  --dsw-alias-state-business-tertiary: #20302e !important;
+  --dsw-alias-state-error-primary: #ee8a8b !important;
+  --dsw-alias-state-error-secondary: #f3a3a4 !important;
+  --dsw-alias-state-success-primary: #86bc9b !important;
+  --dsw-alias-state-success-secondary: #a0cfb3 !important;
+  --dsw-alias-state-success-tertiary: #233a30 !important;
+  --dsw-alias-state-warn-primary: #d8aa66 !important;
+  --dsw-alias-state-warn-secondary: #e2be85 !important;
+  --dsw-alias-state-warn-tertiary: #382d1e !important;
+  --dsw-alias-state-warn-label: #e2be85 !important;
+  --dsw-alias-state-idle-primary: #5f5b52 !important;
+  --dsw-alias-state-done-primary: #d8aa66 !important;
+
+  --dsw-alias-markdown-code-block: #181a1c !important;
+  --dsw-alias-markdown-code-block-banner: #1e2023 !important;
+  --dsw-alias-markdown-inline-code: #24262a !important;
+  --dsw-alias-markdown-citation: #222428 !important;
+  --dsw-alias-markdown-tag: #25272b !important;
+  --dsw-alias-markdown-placeholder: #1d1f22 !important;
+  --dsw-alias-markdown-code-segment-selected: #26292d !important;
+  --dsw-alias-markdown-code-segment-unselected: #1a1c1e !important;
+  --dsw-alias-card-fill: #1e2023 !important;
+  --dsw-alias-card-fill-hover: #25272b !important;
+  --dsw-alias-card-tile-fill: rgb(255 255 255 / 0.05) !important;
+
+  --dsw-alias-interactive-bg-hover: rgb(255 246 232 / 0.07) !important;
+  --dsw-alias-interactive-bg-active: rgb(255 246 232 / 0.12) !important;
+  --dsw-alias-interactive-bg-hover-accent: rgb(200 162 108 / 0.16) !important;
+  --dsw-alias-interactive-bg-hover-danger: rgb(238 138 139 / 0.12) !important;
+  --dsw-alias-interactive-bg-hover-solid: #25272b !important;
+  --dsw-alias-scrollbar-bg-l1: #3f3d38 !important;
+  --dsw-alias-scrollbar-bg-l2: #48453f !important;
+  --dsw-alias-scrollbar-hover-l1: #55514a !important;
+  --dsw-alias-scrollbar-hover-l2: #605b52 !important;
+
+  --dsw-alias-toast-bg: #2b2823 !important;
+  --dsw-alias-toast-label: #fffaf2 !important;
+  --dsw-alias-toast-action: #d8b580 !important;
+  --dsw-alias-tooltip-bg: #2e2a25 !important;
+  --dsw-alias-tooltip-label: #fffaf2 !important;
+  --dsw-alias-tooltip-key-bg: #423c33 !important;
+  --dsw-alias-hovercard-bg: #24211d !important;
+  --dsw-alias-hovercard-label-primary: #fffaf2 !important;
+  --dsw-alias-hovercard-label-secondary: #dcd4c7 !important;
+  --dsw-alias-hovercard-label-tertiary: #b2aa9c !important;
+  --dsw-alias-hovercard-state-done: #d8aa66 !important;
+  --dsw-alias-hovercard-state-error: #ee8a8b !important;
+  --dsw-alias-switch-thumb: #dcd7ce !important;
+  --dsw-alias-trajectory-accent: #c8a26c !important;
+  --dsw-alias-turn-trigger-bg: #1d1f22 !important;
+  --dsw-alias-turn-trigger-bg-hover: #25272b !important;
+  --dsw-alias-label-deep-diving: #96c2bc !important;
+  --dsw-alias-label-deep-diving-shimmer: #d7b888 !important;
+
+  --dsw-specific-sidebar-fill: rgb(22 23 26 / 0.62) !important;
+  --dsw-specific-sidebar-nav-item-active: rgb(200 162 108 / 0.14) !important;
+  --dsw-specific-sidebar-nav-item-active-accent: rgb(200 162 108 / 0.20) !important;
+  --dsw-specific-menu: rgb(31 33 36 / 0.92) !important;
+  --dsw-menu-surface-fill: rgb(31 33 36 / 0.92) !important;
+  --dsw-alias-menu-group-header-fill: rgb(25 27 30 / 0.95) !important;
+  --dsw-specific-selector: #222428 !important;
+  --dsw-specific-input-major: #1d1f22 !important;
+  --dsw-specific-login-input: #17191b !important;
+  --dsw-specific-bubble: #24262a !important;
+  --dsw-specific-bubble-highlight: #2e3035 !important;
+  --dsw-specific-tip: #1a1c1e !important;
+  --dsw-specific-guide-hero: #33302b !important;
+  --dsw-specific-file-upload-track: rgb(0 0 0 / 0.32) !important;
+  --dsw-specific-sidebar-right-flash: #c8a26c !important;
+
+  --dsw-alias-chart-messages: #c8a26c !important;
+  --dsw-alias-chart-system: #86b6af !important;
+  --dsw-alias-chart-tools: #a59bb5 !important;
+  --dsw-alias-illustration-background: #1d1f22 !important;
+  --dsw-alias-illustration-surface: #232528 !important;
+  --dsw-alias-illustration-backing: #2e3034 !important;
+  --dsw-alias-illustration-detail: #4c4a43 !important;
+  --dsw-alias-illustration-inset: #2e3034 !important;
+  --dsw-alias-illustration-shadow: #2e3034 !important;
+
+  --dsw-alias-code-diff-added: rgb(134 188 155 / 0.12) !important;
+  --dsw-alias-code-diff-deleted: rgb(238 138 139 / 0.12) !important;
+  --dsw-alias-file-diff-added-bg: #1c2c23 !important;
+  --dsw-alias-file-diff-added-gutter: #17241d !important;
+  --dsw-alias-file-diff-added-marker: #7db596 !important;
+  --dsw-alias-file-diff-deleted-bg: #382221 !important;
+  --dsw-alias-file-diff-deleted-gutter: #291919 !important;
+  --dsw-alias-file-diff-deleted-marker: #e4807f !important;
+}
+
+/* -------------------------------------------------------------------------
+   HTML background before/behind the wallpaper layer
+   ------------------------------------------------------------------------- */
+html:has(> body[data-hoshino-watch-mode="anime"]) {
+  background-color: #fff7f1;
+}
+html:has(> body[data-hoshino-watch-mode="anime"][data-ds-dark-theme]) {
+  background-color: #14121f;
+}
+html:has(> body[data-hoshino-watch-mode="pro"]) {
+  background-color: #f1eee8;
+}
+html:has(> body[data-hoshino-watch-mode="pro"][data-ds-dark-theme]) {
+  background-color: #111214;
+}
+body[data-hoshino-watch] {
+  /* A stacking context lets the z-index:-1 wallpaper stage paint above the
+     page's own canvas colour but below every piece of application UI.  The
+     opaque fallback also keeps the browser's theme-color metadata meaningful. */
+  isolation: isolate;
+  background-color: rgb(var(--how-body-fallback, 255 247 241)) !important;
+  background-image: none !important;
+}
+
+/* -------------------------------------------------------------------------
+   Wallpaper stage
+   ------------------------------------------------------------------------- */
+body[data-hoshino-watch] [data-hoshino-watch-wall] {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  user-select: none;
+  overflow: hidden;
+  background-color: rgb(var(--how-wall-base, 255 247 241));
+}
+body[data-hoshino-watch] [data-hoshino-watch-layer] {
+  position: absolute;
+  inset: 0;
+  background-image: var(--how-image, none);
+  background-position: right center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  opacity: 0;
+  transition: opacity 1.15s ease;
+  will-change: opacity;
+}
+body[data-hoshino-watch] [data-hoshino-watch-wall][data-front="a"] [data-hoshino-watch-layer="a"],
+body[data-hoshino-watch] [data-hoshino-watch-wall][data-front="b"] [data-hoshino-watch-layer="b"] {
+  opacity: 1;
+}
+body[data-hoshino-watch] [data-hoshino-watch-veil] {
+  position: absolute;
+  inset: 0;
+  opacity: var(--how-veil, 0.82);
+  transition: opacity 0.5s ease;
+}
+
+body[data-hoshino-watch-mode="anime"] [data-hoshino-watch-wall] {
+  background-color: #fff7f1;
+}
+body[data-hoshino-watch-mode="anime"] [data-hoshino-watch-veil] {
+  background-image:
+    linear-gradient(90deg, rgb(255 247 241 / 0.18) 0%, rgb(255 247 241 / 0) 55%),
+    linear-gradient(180deg, rgb(255 247 241 / 0.30) 0%, rgb(255 247 241 / 0) 16%, rgb(255 247 241 / 0) 78%, rgb(255 247 241 / 0.42) 100%);
+}
+body[data-hoshino-watch-mode="anime"][data-ds-dark-theme] [data-hoshino-watch-wall] {
+  background-color: #14121f;
+}
+body[data-hoshino-watch-mode="anime"][data-ds-dark-theme] [data-hoshino-watch-veil] {
+  background-image:
+    linear-gradient(90deg, rgb(20 18 31 / 0.20) 0%, rgb(20 18 31 / 0) 55%),
+    linear-gradient(180deg, rgb(20 18 31 / 0.30) 0%, rgb(20 18 31 / 0) 16%, rgb(20 18 31 / 0) 78%, rgb(20 18 31 / 0.46) 100%);
+}
+body[data-hoshino-watch-mode="pro"] [data-hoshino-watch-wall] {
+  background-color: #f1eee8;
+  background-image:
+    radial-gradient(1100px 680px at 84% -6%, rgb(255 250 241 / 0.88) 0%, rgb(255 250 241 / 0) 64%),
+    radial-gradient(900px 760px at 4% 104%, rgb(218 207 193 / 0.60) 0%, rgb(218 207 193 / 0) 62%);
+}
+body[data-hoshino-watch-mode="pro"][data-ds-dark-theme] [data-hoshino-watch-wall] {
+  background-color: #111214;
+  background-image:
+    radial-gradient(1000px 640px at 84% -6%, rgb(70 57 37 / 0.55) 0%, rgb(70 57 37 / 0) 64%),
+    radial-gradient(900px 760px at 4% 104%, rgb(26 43 43 / 0.50) 0%, rgb(26 43 43 / 0) 62%);
+}
+body[data-hoshino-watch-mode="pro"] [data-hoshino-watch-layer],
+body[data-hoshino-watch-mode="pro"] [data-hoshino-watch-veil] {
+  opacity: 0 !important;
+}
+body[data-hoshino-watch-mode="pro"] [data-hoshino-watch-layer] {
+  transition: opacity 0.6s ease;
+}
+
+/* -------------------------------------------------------------------------
+   Reduced motion
+   ------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  body[data-hoshino-watch] [data-hoshino-watch-layer],
+  body[data-hoshino-watch] [data-hoshino-watch-veil],
+  body[data-hoshino-watch] .how-switch,
+  body[data-hoshino-watch] .how-switch-thumb,
+  body[data-hoshino-watch] .how-seg-btn,
+  body[data-hoshino-watch] .how-next,
+  body[data-hoshino-watch] .how-select {
+    transition: none !important;
+  }
+}
+
+/* =========================================================================
+   Settings → General → Hoshino · On Watch
+   ========================================================================= */
+body[data-hoshino-watch] .how-settings {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px 0;
+  border-bottom: 0.5px solid var(--dsw-alias-border-l2);
+  color: var(--dsw-alias-label-primary);
+}
+body[data-hoshino-watch] .how-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px 24px;
+}
+body[data-hoshino-watch] .how-copy {
+  min-width: 0;
+}
+body[data-hoshino-watch] .how-title {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+body[data-hoshino-watch] .how-desc {
+  margin-top: 4px;
+  max-width: 72ch;
+  color: var(--dsw-alias-label-secondary);
+  font-size: 12px;
+  line-height: 18px;
+}
+body[data-hoshino-watch] .how-mode-control {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+body[data-hoshino-watch] .how-mode-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+body[data-hoshino-watch] .how-mode-label {
+  color: var(--dsw-alias-label-secondary);
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+body[data-hoshino-watch] .how-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--dsw-alias-label-caption);
+  font-size: 11px;
+  line-height: 16px;
+  white-space: nowrap;
+}
+body[data-hoshino-watch] .how-state::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--dsw-alias-brand-primary);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--dsw-alias-brand-primary) 16%, transparent);
+}
+body[data-hoshino-watch] .how-switch {
+  position: relative;
+  flex: none;
+  width: 38px;
+  height: 22px;
+  margin-top: 1px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  corner-shape: round;
+  background: color-mix(in srgb, var(--dsw-alias-label-secondary) 55%, transparent);
+  box-shadow: inset 0 0 0 0.5px var(--dsw-alias-border-l3);
+  cursor: pointer;
+  transition: background-color 0.18s ease, box-shadow 0.18s ease;
+}
+body[data-hoshino-watch] .how-switch[aria-checked="true"] {
+  background: var(--dsw-alias-brand-primary);
+  box-shadow: inset 0 0 0 0.5px rgb(255 255 255 / 0.10);
+}
+body[data-hoshino-watch] .how-switch:hover {
+  background: color-mix(in srgb, var(--dsw-alias-label-secondary) 65%, transparent);
+}
+body[data-hoshino-watch] .how-switch[aria-checked="true"]:hover {
+  background: var(--dsw-alias-button-primary-hover);
+}
+body[data-hoshino-watch] .how-switch:focus-visible,
+body[data-hoshino-watch] .how-next:focus-visible,
+body[data-hoshino-watch] .how-seg-btn:focus-visible,
+body[data-hoshino-watch] .how-select:focus-visible {
+  outline: var(--dsw-focus-ring-width, 2px) solid var(--dsw-alias-state-business-primary);
+  outline-offset: 2px;
+}
+body[data-hoshino-watch] .how-switch-thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--dsw-alias-switch-thumb);
+  box-shadow: 0 1px 2px rgb(20 12 16 / 0.22);
+  transition: transform 0.18s ease;
+}
+body[data-hoshino-watch] .how-switch[aria-checked="true"] .how-switch-thumb {
+  transform: translateX(16px);
+}
+body[data-hoshino-watch] .how-panel {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px 28px;
+  padding-top: 2px;
+}
+body[data-hoshino-watch] .how-motion-note {
+  grid-column: 1 / -1;
+  padding: 8px 10px;
+  border: 0.5px solid var(--dsw-alias-border-l2);
+  border-radius: var(--dsw-radius-sm);
+  background: var(--dsw-alias-bg-module-platform);
+  color: var(--dsw-alias-label-secondary);
+  font-size: 11px;
+  line-height: 16px;
+}
+body[data-hoshino-watch] .how-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+body[data-hoshino-watch] .how-field-label {
+  color: var(--dsw-alias-label-secondary);
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 500;
+}
+body[data-hoshino-watch] .how-select-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+body[data-hoshino-watch] .how-select {
+  appearance: none;
+  width: 100%;
+  height: 36px;
+  padding: 0 34px 0 12px;
+  border: 0.5px solid var(--dsw-alias-border-l3);
+  border-radius: var(--dsw-radius-md);
+  background: var(--dsw-alias-bg-layer-1);
+  color: var(--dsw-alias-label-primary);
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 20px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+body[data-hoshino-watch] .how-select:hover {
+  border-color: var(--dsw-alias-border-l4);
+  background: var(--dsw-alias-bg-layer-2);
+}
+body[data-hoshino-watch] .how-chevron {
+  position: absolute;
+  right: 12px;
+  width: 10px;
+  height: 7px;
+  color: var(--dsw-alias-label-secondary);
+  pointer-events: none;
+}
+body[data-hoshino-watch] .how-seg {
+  display: inline-flex;
+  align-self: flex-start;
+  gap: 2px;
+  padding: 3px;
+  border: 0.5px solid var(--dsw-alias-border-l2);
+  border-radius: var(--dsw-radius-md);
+  background: var(--dsw-alias-bg-module-platform);
+}
+body[data-hoshino-watch] .how-seg-btn {
+  padding: 5px 12px;
+  border: none;
+  border-radius: calc(var(--dsw-radius-md) - 3px);
+  background: transparent;
+  color: var(--dsw-alias-label-secondary);
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 18px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+body[data-hoshino-watch] .how-seg-btn:hover {
+  color: var(--dsw-alias-label-primary);
+  background: var(--dsw-alias-interactive-bg-hover);
+}
+body[data-hoshino-watch] .how-seg-btn[aria-checked="true"] {
+  background: var(--dsw-alias-bg-layer-2);
+  color: var(--dsw-alias-label-primary);
+  box-shadow: inset 0 0 0 0.5px var(--dsw-alias-border-l3), 0 1px 2px rgb(24 15 20 / 0.16);
+  font-weight: 500;
+}
+body[data-hoshino-watch] .how-wall-row {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding-top: 2px;
+}
+body[data-hoshino-watch] .how-thumb {
+  flex: none;
+  width: 88px;
+  height: 50px;
+  border: 0.5px solid var(--dsw-alias-border-l2);
+  border-radius: 10px;
+  object-fit: cover;
+  object-position: right center;
+  background: var(--dsw-alias-bg-module-platform);
+}
+body[data-hoshino-watch] .how-wall-meta {
+  flex: 1;
+  min-width: 0;
+}
+body[data-hoshino-watch] .how-kicker {
+  color: var(--dsw-alias-label-caption);
+  font-size: 11px;
+  line-height: 16px;
+  letter-spacing: 0.02em;
+}
+body[data-hoshino-watch] .how-wall-name {
+  margin-top: 2px;
+  color: var(--dsw-alias-label-primary);
+  font-size: 13px;
+  line-height: 20px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+body[data-hoshino-watch] .how-next {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  border: 0.5px solid var(--dsw-alias-border-l3);
+  border-radius: var(--dsw-radius-sm);
+  background: transparent;
+  color: var(--dsw-alias-label-primary);
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 18px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+body[data-hoshino-watch] .how-next:hover {
+  border-color: var(--dsw-alias-border-l4);
+  background: var(--dsw-alias-interactive-bg-hover);
+}
+body[data-hoshino-watch] .how-next-icon {
+  width: 12px;
+  height: 12px;
+  color: var(--dsw-alias-label-secondary);
+}
+@media (max-width: 720px) {
+  body[data-hoshino-watch] .how-row {
+    gap: 10px 16px;
+  }
+  body[data-hoshino-watch] .how-mode-control {
+    align-items: flex-start;
+  }
+  body[data-hoshino-watch] .how-panel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  body[data-hoshino-watch] .how-thumb {
+    width: 72px;
+    height: 42px;
+  }
+}
+
+/* =========================================================================
+   Hoshino Live2D companion
+   The interactive model runs in a same-origin iframe so PIXI/Cubism do not
+   touch the host's React tree.  This component lives in shell.overlay; only
+   the model hit area, chat controls and popup surface opt into pointer events.
+   ========================================================================= */
+body[data-hoshino-watch] .how-pet-root {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  font-family: inherit;
+  color: var(--dsw-alias-label-primary);
+}
+body[data-hoshino-watch] .how-pet-root.is-hidden {
+  visibility: hidden;
+}
+body[data-hoshino-watch] .how-pet__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+body[data-hoshino-watch] .how-pet-root,
+body[data-hoshino-watch] .how-pet-root *,
+body[data-hoshino-watch] .how-pet-root *::before,
+body[data-hoshino-watch] .how-pet-root *::after {
+  box-sizing: border-box;
+}
+body[data-hoshino-watch-mode="pro"] .how-pet-root {
+  display: none;
+}
+
+body[data-hoshino-watch] .how-pet {
+  position: fixed;
+  z-index: 2;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+body[data-hoshino-watch] .how-pet__stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  transform-origin: 50% 88%;
+  will-change: transform;
+}
+body[data-hoshino-watch] .how-pet--loading .how-pet__stage::before {
+  opacity: 0;
+}
+body[data-hoshino-watch] .how-pet--error .how-pet__stage {
+  visibility: hidden;
+}
+body[data-hoshino-watch] .how-pet__loading {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: calc(100% - 20px);
+  padding: 7px 12px;
+  border: 0.5px solid var(--dsw-alias-border-l2);
+  border-radius: 999px;
+  background: var(--dsw-specific-menu, var(--dsw-alias-bg-layer-1));
+  color: var(--dsw-alias-label-secondary);
+  font-size: 11px;
+  line-height: 16px;
+  white-space: nowrap;
+  box-shadow: 0 2px 10px rgb(28 18 24 / 0.12);
+  backdrop-filter: var(--dsw-menu-backdrop-filter, blur(18px));
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+body[data-hoshino-watch] .how-pet__loading-star {
+  color: var(--dsw-alias-brand-primary);
+  font-size: 13px;
+  animation: how-pet-loading 1100ms ease-in-out infinite;
+}
+@keyframes how-pet-loading {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.9) rotate(-8deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1) rotate(8deg);
+  }
+}
+body[data-hoshino-watch] .how-pet__stage::before {
+  content: "";
+  position: absolute;
+  left: 22%;
+  right: 22%;
+  bottom: 3px;
+  height: 12px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgb(46 25 36 / 0.22) 0%, rgb(46 25 36 / 0) 70%);
+  filter: blur(2px);
+  pointer-events: none;
+}
+body[data-hoshino-watch] .how-pet__frame {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  pointer-events: none;
+}
+body[data-hoshino-watch] .how-pet__grab {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: 34px;
+  outline: none;
+  cursor: grab;
+  touch-action: none;
+  pointer-events: auto;
+}
+body[data-hoshino-watch] .how-pet__grab:active {
+  cursor: grabbing;
+}
+body[data-hoshino-watch] .how-pet__grab:focus-visible {
+  outline: 2px solid var(--dsw-alias-brand-primary);
+  outline-offset: 2px;
+}
+body[data-hoshino-watch] .how-pet__chat-button {
+  position: absolute;
+  top: 4px;
+  right: -2px;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0.5px solid var(--dsw-alias-border-l2);
+  border-radius: 50%;
+  background: var(--dsw-specific-menu, var(--dsw-alias-bg-layer-1));
+  color: var(--dsw-alias-label-secondary);
+  box-shadow: 0 2px 10px rgb(28 18 24 / 0.12);
+  backdrop-filter: var(--dsw-menu-backdrop-filter, blur(18px));
+  cursor: pointer;
+  pointer-events: auto;
+  transition: color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
+}
+body[data-hoshino-watch] .how-pet__chat-button:hover {
+  color: var(--dsw-alias-label-primary);
+  background: var(--dsw-alias-bg-layer-2);
+  transform: translateY(-1px);
+}
+body[data-hoshino-watch] .how-pet__chat-button[aria-expanded="true"] {
+  color: var(--dsw-alias-brand-primary);
+}
+body[data-hoshino-watch] .how-pet__chat-button:focus-visible {
+  outline: 2px solid var(--dsw-alias-brand-primary);
+  outline-offset: 2px;
+}
+body[data-hoshino-watch] .how-pet__fx {
+  position: absolute;
+  top: 30px;
+  left: 60%;
+  z-index: 3;
+  color: var(--dsw-alias-brand-primary);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 0.18);
+  pointer-events: none;
+  animation: how-pet-fx 1050ms ease-out forwards;
+  user-select: none;
+}
+@keyframes how-pet-fx {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.82);
+  }
+  18% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-24px) scale(1.05);
+  }
+}
+
+body[data-hoshino-watch] .how-pet__bubble,
+body[data-hoshino-watch] .how-pet__card {
+  position: fixed;
+  z-index: 3;
+  border: 0.5px solid var(--dsw-alias-border-l2);
+  border-radius: var(--dsw-radius-lg, 16px);
+  color: var(--dsw-alias-label-primary);
+  background: var(--dsw-specific-menu, var(--dsw-alias-bg-layer-1));
+  box-shadow: var(--dsw-elevation-prominent, 0 12px 32px rgb(0 0 0 / 0.16));
+  backdrop-filter: var(--dsw-menu-backdrop-filter, blur(18px));
+}
+body[data-hoshino-watch] .how-pet__bubble {
+  max-width: min(300px, calc(100vw - 24px));
+  padding: 10px 14px;
+  font-size: 13px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+}
+body[data-hoshino-watch] .how-pet__card {
+  display: flex;
+  flex-direction: column;
+  width: min(300px, calc(100vw - 24px));
+  max-height: min(330px, calc(100vh - 24px));
+  overflow: hidden;
+  pointer-events: auto;
+}
+body[data-hoshino-watch] .how-pet__card-head {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 8px 6px 12px;
+}
+body[data-hoshino-watch] .how-pet__avatar {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-image: var(--how-chibi-art);
+  background-position: center;
+  background-size: contain;
+  background-repeat: no-repeat;
+  filter: drop-shadow(0 1px 1.5px color-mix(in srgb, var(--dsw-alias-label-primary) 20%, transparent));
+}
+body[data-hoshino-watch] .how-pet__heading {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+}
+body[data-hoshino-watch] .how-pet__title {
+  color: var(--dsw-alias-label-primary);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+}
+body[data-hoshino-watch] .how-pet__status {
+  color: var(--dsw-alias-label-caption);
+  font-size: 10px;
+  line-height: 14px;
+  letter-spacing: 0.02em;
+}
+body[data-hoshino-watch] .how-pet__close {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--dsw-alias-label-secondary);
+  cursor: pointer;
+  pointer-events: auto;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+body[data-hoshino-watch] .how-pet__close:hover {
+  color: var(--dsw-alias-label-primary);
+  background: var(--dsw-alias-interactive-bg-hover);
+}
+body[data-hoshino-watch] .how-pet__close:focus-visible {
+  outline: 2px solid var(--dsw-alias-brand-primary);
+  outline-offset: 1px;
+}
+body[data-hoshino-watch] .how-pet__messages {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 0;
+  padding: 2px 12px 8px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--dsw-alias-border-l3) transparent;
+  user-select: text;
+  -webkit-user-select: text;
+}
+body[data-hoshino-watch] .how-pet__msg {
+  max-width: 88%;
+  padding: 7px 10px;
+  border-radius: 12px;
+  font-size: 12.5px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+body[data-hoshino-watch] .how-pet__msg--pet {
+  align-self: flex-start;
+  border: 0.5px solid var(--dsw-alias-border-l2);
+  background: var(--dsw-alias-bg-layer-2);
+}
+body[data-hoshino-watch] .how-pet__msg--user {
+  align-self: flex-end;
+  border: 0.5px solid color-mix(in srgb, var(--dsw-alias-brand-primary) 30%, transparent);
+  background: color-mix(in srgb, var(--dsw-alias-brand-primary) 16%, var(--dsw-alias-bg-layer-1));
+}
+body[data-hoshino-watch] .how-pet__typing {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 9px 12px;
+}
+body[data-hoshino-watch] .how-pet__typing span {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--dsw-alias-label-secondary);
+  opacity: 0.4;
+  animation: how-pet-typing 1100ms ease-in-out infinite;
+}
+body[data-hoshino-watch] .how-pet__typing span:nth-child(2) {
+  animation-delay: 150ms;
+}
+body[data-hoshino-watch] .how-pet__typing span:nth-child(3) {
+  animation-delay: 300ms;
+}
+@keyframes how-pet-typing {
+  0%,
+  80%,
+  100% {
+    opacity: 0.35;
+    transform: translateY(0);
+  }
+  40% {
+    opacity: 0.9;
+    transform: translateY(-2px);
+  }
+}
+body[data-hoshino-watch] .how-pet__form {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px 10px;
+  border-top: 0.5px solid var(--dsw-alias-border-l2);
+}
+body[data-hoshino-watch] .how-pet__input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 34px;
+  padding: 0 10px;
+  border: 0.5px solid var(--dsw-alias-border-l3);
+  border-radius: var(--dsw-radius-sm, 10px);
+  outline: none;
+  background: var(--dsw-alias-bg-layer-1);
+  color: var(--dsw-alias-label-primary);
+  font: inherit;
+  font-size: 12.5px;
+  line-height: 18px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+body[data-hoshino-watch] .how-pet__input::placeholder {
+  color: var(--dsw-alias-label-caption);
+}
+body[data-hoshino-watch] .how-pet__input:focus {
+  border-color: var(--dsw-alias-brand-primary);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--dsw-alias-brand-primary) 18%, transparent);
+}
+body[data-hoshino-watch] .how-pet__send {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--dsw-alias-brand-primary);
+  color: var(--dsw-alias-label-on-color, #fff);
+  cursor: pointer;
+  pointer-events: auto;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+body[data-hoshino-watch] .how-pet__send:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+body[data-hoshino-watch] .how-pet__send:disabled {
+  opacity: 0.38;
+  cursor: default;
+}
+body[data-hoshino-watch] .how-pet__send:focus-visible {
+  outline: 2px solid var(--dsw-alias-brand-primary);
+  outline-offset: 2px;
+}
+
+body[data-hoshino-watch] .how-pet__error {
+  position: fixed;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 220px;
+  padding: 12px 14px;
+  border: 0.5px solid var(--dsw-alias-border-l2);
+  border-radius: var(--dsw-radius-lg, 16px);
+  background: var(--dsw-specific-menu, var(--dsw-alias-bg-layer-1));
+  color: var(--dsw-alias-label-primary);
+  font-size: 12px;
+  line-height: 18px;
+  box-shadow: var(--dsw-elevation-prominent, 0 12px 32px rgb(0 0 0 / 0.16));
+  backdrop-filter: var(--dsw-menu-backdrop-filter, blur(18px));
+  pointer-events: auto;
+}
+body[data-hoshino-watch] .how-pet__error-text {
+  color: var(--dsw-alias-label-secondary);
+}
+body[data-hoshino-watch] .how-pet__retry {
+  align-self: flex-start;
+  height: 28px;
+  padding: 0 12px;
+  border: 0.5px solid var(--dsw-alias-border-l3);
+  border-radius: var(--dsw-radius-sm, 10px);
+  background: transparent;
+  color: var(--dsw-alias-label-primary);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  pointer-events: auto;
+}
+body[data-hoshino-watch] .how-pet__retry:hover {
+  border-color: var(--dsw-alias-border-l4);
+  background: var(--dsw-alias-interactive-bg-hover);
+}
+
+@media (max-width: 720px) {
+  body[data-hoshino-watch] .how-pet-root {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body[data-hoshino-watch] .how-pet__fx {
+    display: none;
+  }
+  body[data-hoshino-watch] .how-pet__typing span {
+    animation: none;
+    opacity: 0.6;
+  }
+  body[data-hoshino-watch] .how-pet__loading-star {
+    animation: none;
+  }
+}
+
+/* =========================================================================
+   Hoshino value-moment decorations
+   The blank-home mark and the composer companion use the same character art.
+   The mature mode swaps the hero mark for a brass halo emblem and hides the
+   composer companion, so no character art remains when anime mode is off.
+   ========================================================================= */
+body[data-hoshino-watch] .how-hero-mark {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+  pointer-events: none;
+  user-select: none;
+}
+body[data-hoshino-watch] .how-hero-mark__chibi,
+body[data-hoshino-watch] .how-hero-mark__halo {
+  width: 100%;
+  height: 100%;
+}
+body[data-hoshino-watch] .how-hero-mark__chibi {
+  display: block;
+  background-image: var(--how-chibi-art);
+  background-position: center;
+  background-size: contain;
+  background-repeat: no-repeat;
+  filter: drop-shadow(0 1px 1.5px color-mix(in srgb, var(--dsw-alias-label-primary) 20%, transparent));
+}
+body[data-hoshino-watch] .how-hero-mark__halo {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  color: var(--dsw-alias-brand-primary);
+}
+body[data-hoshino-watch] .how-hero-mark__halo svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+body[data-hoshino-watch-mode="pro"] .how-hero-mark__chibi {
+  display: none;
+}
+body[data-hoshino-watch-mode="pro"] .how-hero-mark__halo {
+  display: flex;
+}
+
+body[data-hoshino-watch] .how-new-session-accent {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 38px;
+  color: var(--dsw-alias-brand-primary);
+  pointer-events: none;
+  user-select: none;
+}
+body[data-hoshino-watch] .how-new-session-accent svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+}
+
+body[data-hoshino-watch] .how-composer-chibi {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  pointer-events: none;
+  user-select: none;
+}
+body[data-hoshino-watch] .how-composer-chibi__art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-image: var(--how-chibi-art);
+  background-position: center;
+  background-size: contain;
+  background-repeat: no-repeat;
+  filter: drop-shadow(0 1px 1.5px color-mix(in srgb, var(--dsw-alias-label-primary) 20%, transparent));
+}
+body[data-hoshino-watch][data-ds-dark-theme] .how-hero-mark__chibi,
+body[data-hoshino-watch][data-ds-dark-theme] .how-composer-chibi__art {
+  filter: drop-shadow(0 1px 2.5px rgb(0 0 0 / 0.38));
+  opacity: 0.92;
+}
+body[data-hoshino-watch-mode="pro"] .how-composer-chibi {
+  display: none;
+}
+@media (max-width: 720px) {
+  body[data-hoshino-watch] .how-composer-chibi {
+    display: none;
+  }
+}
+
+/* BEGIN generated Q-version artwork (scripts/build-chibi.py) */
+body[data-hoshino-watch] {
+  --how-chibi-art: url("data:image/webp;base64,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");
+}
+/* END generated Q-version artwork */

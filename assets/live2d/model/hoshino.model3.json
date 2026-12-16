@@ -1,0 +1,91 @@
+{
+  "Version": 3,
+  "FileReferences": {
+    "Moc": "hoshino.moc3",
+    "Textures": [
+      "textures/texture_00.png",
+      "textures/texture_01.png",
+      "textures/texture_02.png",
+      "textures/texture_03.png"
+    ],
+    "Physics": "hoshino.physics3.json",
+    "DisplayInfo": "hoshino.cdi3.json",
+    "Expressions": [
+      {
+        "Name": "idle",
+        "File": "expressions/idle.exp3.json"
+      },
+      {
+        "Name": "happy",
+        "File": "expressions/happy.exp3.json"
+      },
+      {
+        "Name": "starry",
+        "File": "expressions/starry.exp3.json"
+      },
+      {
+        "Name": "surprised",
+        "File": "expressions/surprised.exp3.json"
+      },
+      {
+        "Name": "blank",
+        "File": "expressions/blank.exp3.json"
+      },
+      {
+        "Name": "sleepy",
+        "File": "expressions/sleepy.exp3.json"
+      },
+      {
+        "Name": "tease",
+        "File": "expressions/tease.exp3.json"
+      },
+      {
+        "Name": "sad",
+        "File": "expressions/sad.exp3.json"
+      },
+      {
+        "Name": "cry",
+        "File": "expressions/cry.exp3.json"
+      },
+      {
+        "Name": "dizzy",
+        "File": "expressions/dizzy.exp3.json"
+      },
+      {
+        "Name": "egg",
+        "File": "expressions/egg.exp3.json"
+      },
+      {
+        "Name": "wink",
+        "File": "expressions/wink.exp3.json"
+      },
+      {
+        "Name": "wince",
+        "File": "expressions/wince.exp3.json"
+      },
+      {
+        "Name": "tears",
+        "File": "expressions/tears.exp3.json"
+      },
+      {
+        "Name": "mouth",
+        "File": "expressions/mouth.exp3.json"
+      }
+    ]
+  },
+  "Groups": [
+    {
+      "Target": "Parameter",
+      "Name": "EyeBlink",
+      "Ids": [
+        "ParamEyeLOpen",
+        "ParamEyeROpen"
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Name": "LipSync",
+      "Ids": []
+    }
+  ]
+}
