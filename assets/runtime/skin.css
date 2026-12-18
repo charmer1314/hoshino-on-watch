@@ -842,6 +842,16 @@ body[data-hoshino-watch] .how-switch:hover {
 body[data-hoshino-watch] .how-switch[aria-checked="true"]:hover {
   background: var(--dsw-alias-button-primary-hover);
 }
+body[data-hoshino-watch] .how-switch:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+body[data-hoshino-watch] .how-switch:disabled:hover {
+  background: color-mix(in srgb, var(--dsw-alias-label-secondary) 55%, transparent);
+}
+body[data-hoshino-watch] .how-switch[aria-checked="true"]:disabled:hover {
+  background: var(--dsw-alias-brand-primary);
+}
 body[data-hoshino-watch] .how-switch:focus-visible,
 body[data-hoshino-watch] .how-next:focus-visible,
 body[data-hoshino-watch] .how-seg-btn:focus-visible,
@@ -862,6 +872,12 @@ body[data-hoshino-watch] .how-switch-thumb {
 }
 body[data-hoshino-watch] .how-switch[aria-checked="true"] .how-switch-thumb {
   transform: translateX(16px);
+}
+body[data-hoshino-watch] .how-switch::after {
+  content: "";
+  position: absolute;
+  inset: -4px -6px;
+  border-radius: 999px;
 }
 body[data-hoshino-watch] .how-panel {
   display: grid;

@@ -1,8 +1,8 @@
 {
   "name": "@local/dsh-client-ui-skin-hoshino-on-watch",
-  "version": "0.2.0",
+  "version": "1.1.0",
   "private": true,
-  "description": "A full-window Hoshino theme for DeepSeek Harness with a draggable Live2D pet, local emotional dialogue, chibi accents and a mature Ink & Sand mode.",
+  "description": "A full-window Hoshino theme for DeepSeek Harness with a draggable Live2D pet, local emotional dialogue, chibi accents, Ink & Sand mode, and an embedded DeepSeek balance widget with its own visibility switch.",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/charmer1314/hoshino-on-watch.git"
@@ -32,8 +32,10 @@
     "assets/chibi/*.webp",
     "assets/live2d/**",
     "assets/plugin-icon.png",
+    "vendor/dsh-whale-widget/**",
     "README.md",
-    "NOTICE.md"
+    "NOTICE.md",
+    "CHANGELOG.md"
   ],
   "dsh": {
     "bundle": {

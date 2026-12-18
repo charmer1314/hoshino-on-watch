@@ -40,6 +40,8 @@
 
 表情映射如下（均为「原表情 + 校服参数」）：`happy` ← `n,n`；`starry` ← `星星`；`surprised` ← `0.0`；`blank` ← `1.1`；`sleepy` ← `-.-`；`tease` ← `v.v`；`sad` ← `t.t`；`cry` ← `哭`；`dizzy` ← `晕`；`egg` ← `荷包蛋`；`wink` ← `rmouce`；`wince` ← `lmouce `；`tears` ← `眼泪`；`mouth` ← `mouth`；`idle` 只包含校服参数。校服参数为 `Param38 = -1`、`Param45 = -1`，对应原模型的「换装1」。原 `.vtube.json`、原始 4K 贴图和原表情文件不随插件分发。原模型目录中未发现作者署名、许可文件或 README；当前仅按用户本机私人使用处理，公开分发、商用或上传到插件市场前，请先确认模型作者与再分发授权。
 
+`assets/live2d/hoshino.png` 与 `assets/live2d/hoshino-avatar.png` 是由同一模型/查看页渲染得到的透明静态帧：前者供内置余额挂件的角色命中、菜单与加载回退使用，后者供角色菜单头像使用。它们不是另行绘制的角色；权限说明与原模型相同。内置余额挂件不再单独携带一份模型，而是与桌宠共用这里的查看页、模型与第三方运行时。
+
 ### 第三方运行时
 
 桌宠查看页随包附带以下未修改的第三方文件，许可文本位于 `assets/live2d/vendor/licenses/`：
@@ -52,9 +54,18 @@
 
 `assets/live2d/viewer.html` 与 `assets/live2d/viewer.js` 为本插件新写的模型查看页；它只负责模型显示、表情切换、自动眨眼/呼吸与 `postMessage` 接口，不包含第三方皮肤插件的代码或素材。
 
+## 内置余额挂件
+
+从 1.1.0 起，本包在 `vendor/dsh-whale-widget/` 内置了 [DeepSeek-Balance-Whale-Widget](https://github.com/MeteorNOX/DeepSeek-Balance-Whale-Widget) 0.4.3 的本地二开副本，并把它作为本皮肤 Host 插件的一部分加载：
+
+- **代码许可**：上游代码按 MIT 许可发布，许可文本见 `vendor/dsh-whale-widget/LICENSE`。本副本的主要改动是嵌入同一皮肤 bundle、与皮肤共用 Hoshino Live2D 查看页和模型、版本号随皮肤 1.1.0、停用独立的 npm 更新检查，以及增加与皮肤设置联动的隐藏/显示桥接。
+- **美术与音效**：上游 `vendor/dsh-whale-widget/assets/` 下的鲸鱼图、动图、音效等**不属 MIT**；其来源、许可范围与权利主张说明见 `vendor/dsh-whale-widget/PROVENANCE.md`，按原样随包分发，仅用于运行本挂件。
+- **不得与独立插件同时启用**：1.1.0 的余额挂件已内置在皮肤 bundle 中。若同时启用独立的 `dsh-whale-widget` 插件，两者会注册同名 `/dsh-whale/*` 路由并发生冲突；请只保留本插件。
+- **数据访问**：挂件通过 DSH 的账户/凭据服务读取 DeepSeek 余额、今日/周期用量与会话消耗等数据；主题桌宠的本地台词不参与其中。相关凭据只在挂件 Host 侧使用，不会被发送给桌宠或主题 UI。
+
 ## 图标与代码
 
-`assets/plugin-icon.png` 与 `assets/plugin-icon.svg` 为依据星野三层光环与异色瞳特征新绘的原创图形，不含官方标志。`lib/` 下的插件代码、`assets/runtime/skin.css`、`assets/live2d/viewer.*` 与生成脚本（含 `scripts/build-live2d-pet.py`）由本次制作编写；不包含从其他皮肤插件复制的代码或素材。第三方运行时只以原始文件形式随包附带，并保留各自的许可文本。
+`assets/plugin-icon.png` 与 `assets/plugin-icon.svg` 为依据星野三层光环与异色瞳特征新绘的原创图形，不含官方标志。本插件新增的主题、桌宠、设置与集成代码（`lib/`、`assets/runtime/skin.css`、`assets/live2d/viewer.*` 与生成脚本，含 `scripts/build-live2d-pet.py`）由本次制作编写；内置余额挂件的上游代码与素材单列在 `vendor/dsh-whale-widget/`，许可见其上节。除该 vendored 目录与第三方运行时外，没有从其他皮肤插件复制代码或素材。第三方运行时只以原始文件形式随包附带，并保留各自的许可文本。
 
 ## 参考
 
